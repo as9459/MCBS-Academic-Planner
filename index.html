@@ -1,0 +1,5657 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MCBS Academic Progress</title>
+    <!--
+      MCBS Academic Planner
+      Designed and developed by Ayoub Al-Habsi.
+      An independent academic planning project created to help
+      MCBS students understand their academic progress, organize
+      their courses, and plan their upcoming semesters.
+    -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+    :root {
+      --ink: #17243a;
+      --muted: #718096;
+      --line: #e6ebf2;
+      --blue: #2457d6;
+      --pale: #f4f7fc;
+      --green: #16865b;
+      --amber: #b7791f;
+      --red: #c24141;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #f3f6fb;
+      color: var(--ink);
+      font: 14px 'DM Sans', sans-serif
+    }
+
+    .top {
+      background: linear-gradient(120deg, #14284d, #2457a6);
+      color: white;
+      padding: 30px max(5vw, 24px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px
+    }
+
+    .top h1 {
+      font: 800 clamp(25px, 3vw, 36px) Manrope;
+      margin: 8px 0
+    }
+
+    .top p {
+      color: #d5e1f5;
+      margin: 0
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      font-weight: 700;
+      color: #8ca9d9
+    }
+
+    .top .eyebrow {
+      color: #a9c6f7
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 15px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .btn:hover {
+      filter: brightness(.96)
+    }
+
+    .top .btn {
+      background: #fff;
+      color: #18345f
+    }
+
+    .btn.ghost {
+      background: #edf2fa;
+      color: #29466f
+    }
+
+    .btn.danger {
+      background: #fff0f0;
+      color: #a52c2c
+    }
+
+    .btn.tiny {
+      padding: 5px 9px;
+      font-size: 11px;
+      min-height: 28px
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 20px
+    }
+
+    .panel,
+    .stat {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 18px #1b37600a
+    }
+
+    .profile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .profile h2 {
+      margin: 6px 0
+    }
+
+    .profile p,
+    .section-head p {
+      color: var(--muted);
+      margin: 5px 0
+    }
+
+    .level-box {
+      display: grid;
+      gap: 4px;
+      text-align: right;
+      min-width: 160px
+    }
+
+    .level-box strong {
+      font: 800 24px Manrope;
+      color: var(--blue)
+    }
+
+    .level-box small,
+    .muted {
+      color: var(--muted)
+    }
+
+    .level-box button {
+      margin-top: 6px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 18px
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .stat strong {
+      display: block;
+      font: 800 25px Manrope;
+      margin: 7px 0
+    }
+
+    .meter {
+      height: 7px;
+      background: #edf1f7;
+      border-radius: 9px;
+      overflow: hidden
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      background: var(--blue);
+      border-radius: 9px
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px
+    }
+
+    .section-head h2,
+    h2 {
+      font-family: Manrope;
+      margin: 5px 0
+    }
+
+    .section-head input {
+      max-width: 260px
+    }
+
+    input,
+    select {
+      border: 1px solid #dce3ed;
+      border-radius: 8px;
+      padding: 9px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      max-width: 100%
+    }
+
+    .group {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      margin: 14px 0;
+      overflow: hidden
+    }
+
+    .group h3 {
+      background: #f7f9fc;
+      padding: 12px 15px;
+      margin: 0;
+      font: 700 14px Manrope;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .group-summary {
+      font: 500 13px 'DM Sans';
+      color: #65748b
+    }
+
+    .rqCp {
+      color: #a52c2c;
+    }
+
+    .rmCp {
+      color: #244c9c;
+    }
+
+    .ipCp {
+      color: #94610d;
+    }
+
+    .erCp {
+      color: #13744d;
+    }
+
+    .cp-font-size-23 {
+      font-size: 23px;
+    }
+
+    .cp-font-size-20 {
+      font-size: 20px;
+    }
+
+    .cp-font-size-17 {
+      font-size: 17px;
+    }
+
+    .cp-font-size-13 {
+      font-size: 13px;
+    }
+
+
+
+    .tree-note {
+      padding: 11px 13px;
+      background: #f5f8ff;
+      border: 1px solid #e2eaf9;
+      border-radius: 9px;
+      color: #586a86;
+      font-size: 11px;
+      margin-bottom: 12px
+    }
+
+    .prereq-tree,
+    .prereq-tree ul {
+      list-style: none;
+      margin: 0;
+      padding-left: 24px;
+      position: relative
+    }
+
+    .prereq-tree {
+      padding-left: 0
+    }
+
+    .prereq-tree ul {
+      border-left: 1px solid #d7e0ef;
+      margin-left: 12px
+    }
+
+    .prereq-tree li {
+      position: relative;
+      padding: 7px 0 7px 18px
+    }
+
+    .prereq-tree li:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 23px;
+      width: 18px;
+      border-top: 1px solid #d7e0ef
+    }
+
+    .prereq-tree>li:before {
+      display: none
+    }
+
+    .tree-node {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      display: grid;
+      gap: 5px;
+      max-width: 900px;
+      font-size: 12px
+    }
+
+    .tree-node small {
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .tree-required {
+      border-left: 3px solid #2d5fc4
+    }
+
+    .tree-optional {
+      border-left: 3px solid #9b8acb;
+      background: #fcfbff
+    }
+
+    .tree-node .badge {
+      margin-left: 4px
+    }
+
+    .tree-node .badge.planned {
+      white-space: normal
+    }
+
+    .tree-node .badge.todo {
+      background: #eef2f8
+    }
+
+    .tree-node .badge.ip {
+      background: #fff4dc
+    }
+
+    .tree-node .badge.done {
+      background: #e5f6ee
+    }
+
+    .tree-node .badge.failed {
+      background: #fde8e8
+    }
+
+    .current-term .term-courses {
+      align-items: center
+    }
+
+
+    @media(max-width:650px) {
+      .course-plan-actions {
+        min-width: 220px
+      }
+
+      .prereq-tree,
+      .prereq-tree ul {
+        padding-left: 13px
+      }
+
+      .tree-node {
+        font-size: 11px
+      }
+
+      .tree-node .badge {
+        margin-top: 4px
+      }
+    }
+
+    .table-wrap {
+      overflow: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 980px
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      vertical-align: middle
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .6px
+    }
+
+    .course-title {
+      font-weight: 700
+    }
+
+    .sub {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px
+    }
+
+    .status {
+      min-width: 130px
+    }
+
+    .grade {
+      min-width: 75px
+    }
+
+    .credit {
+      width: 68px
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .badge.done {
+      background: #e5f6ee;
+      color: #13744d
+    }
+
+    .badge.ip {
+      background: #fff4dc;
+      color: #94610d
+    }
+
+    .badge.todo {
+      background: #eef2f8;
+      color: #627087
+    }
+
+    .badge.planned {
+      background: #e8efff;
+      color: #2852a4
+    }
+
+    .badge.failed {
+      background: #fde8e8;
+      color: #a52c2c
+    }
+
+    .badge.required {
+      background: #e8efff;
+      color: #244c9c;
+      border: 1px #fbb1b1 solid;
+    }
+
+    .badge.optional {
+      background: #f0edff;
+      color: #6550a3
+    }
+
+    .badge.hidden {
+      background: #f1f1f1;
+      color: #666
+    }
+
+    .legend {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 12px 0
+    }
+
+    .row-done {
+      background: #f4fbf7
+    }
+
+    .row-ip {
+      background: #fffaf0
+    }
+
+    .row-planned {
+      background: #f5f8ff
+    }
+
+    .row-failed {
+      background: #fff5f5
+    }
+
+    .row-hidden {
+      opacity: .65;
+      background: #f8f8f8
+    }
+
+    .term {
+      border: 1px solid var(--line);
+      padding: 16px;
+      border-radius: 12px;
+      margin: 14px 0
+    }
+
+    .term-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .term-courses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0
+    }
+
+    .chip {
+      background: #edf3ff;
+      color: #234a9b;
+      border-radius: 20px;
+      padding: 6px 10px;
+      font-size: 11px
+    }
+
+    .chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 5px
+    }
+
+    .term select {
+      width: min(100%, 680px)
+    }
+
+    .elig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .elig-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px
+    }
+
+    .elig-card h3 {
+      margin: 0 0 8px;
+      font: 700 15px Manrope
+    }
+
+    .course-option {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12px
+    }
+
+    .course-option small {
+      color: var(--muted);
+      display: block;
+      margin-top: 3px
+    }
+
+    .course-option button {
+      border: 0;
+      border-radius: 7px;
+      background: #edf3ff;
+      color: #234a9b;
+      padding: 5px 8px;
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .course-option button:disabled {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    .grade-scale {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .grade-cell {
+      background: #f6f8fc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      text-align: center
+    }
+
+    .grade-cell strong {
+      display: block;
+      font-size: 15px
+    }
+
+    .grade-cell span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .gpa-note {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f6f8fc;
+      border-radius: 9px;
+      color: #42536d
+    }
+
+    .recommend {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .notice {
+      padding: 12px;
+      border-radius: 9px;
+      background: #f5f8ff;
+      margin: 8px 0;
+      color: #405474
+    }
+
+    .hidden-courses {
+      margin-top: 22px;
+      padding: 16px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      background: #fafbfe
+    }
+
+    .hidden-courses h3 {
+      margin: 0 0 5px
+    }
+
+    .hidden-course {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      color: #64748b
+    }
+
+    .hidden-course s {
+      color: #8490a3
+    }
+
+    .hidden-course small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px
+    }
+
+    .current-term {
+      border: 1px solid #f2d28a;
+      background: #fffcf4
+    }
+
+    .current-term .term-head {
+      align-items: center
+    }
+
+    .ip-chip {
+      background: #fff0c7;
+      border-color: #edc96e;
+      color: #78520b
+    }
+
+    footer {
+      padding: 18px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center
+    }
+
+    dialog {
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 20px 70px #0003;
+      width: min(450px, 92vw)
+    }
+
+    dialog::backdrop {
+      background: #10203b88
+    }
+
+    label {
+      display: block;
+      margin: 12px 0;
+      font-weight: 600
+    }
+
+    label input {
+      display: block;
+      width: 100%;
+      margin-top: 5px
+    }
+
+    menu {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 0;
+      margin-top: 20px
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #17243a;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 9px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+      z-index: 10
+    }
+
+    #toast.show {
+      opacity: 1
+    }
+
+    @media(max-width:900px) {
+      .stats {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .grade-scale {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    @media(max-width:650px) {
+      .top {
+        display: block
+      }
+
+      .actions {
+        margin-top: 18px
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .section-head {
+        display: block
+      }
+
+      .section-head input {
+        margin-top: 12px
+      }
+
+      .profile {
+        align-items: flex-start;
+        gap: 10px;
+        flex-wrap: wrap
+      }
+
+      .level-box {
+        text-align: left
+      }
+
+      .elig-grid {
+        grid-template-columns: 1fr
+      }
+
+      .grade-scale {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media print {
+      body {
+        background: white
+      }
+
+      .top {
+        background: white;
+        color: #17243a;
+        padding: 15px 0
+      }
+
+      .top p,
+      .actions,
+      .profile button,
+      #addTerm,
+      #search,
+      button,
+      footer {
+        display: none !important
+      }
+
+      main {
+        margin: 0;
+        padding: 0
+      }
+
+      .panel,
+      .stat {
+        box-shadow: none;
+        break-inside: avoid
+      }
+
+      .group {
+        break-inside: avoid
+      }
+    }
+
+    /* Backup buttons */
+
+    .backup-export {
+      background: #eaf2ff;
+      color: #2459a6;
+      border: 1px solid #cbdcf8;
+    }
+
+    .backup-export:hover {
+      background: #dceaff;
+    }
+
+    .backup-import {
+      background: #e8f5ed;
+      color: #247447;
+      border: 1px solid #c9e6d3;
+    }
+
+    .backup-import:hover {
+      background: #d8efdf;
+    }
+
+    .backup-export,
+    .backup-import {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .backup-export span,
+    .backup-import span {
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 650px) {
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .backup-export,
+      .backup-import {
+        flex: 1 1 140px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top" data-print-ignore>
+    <div>
+      <div class="eyebrow">MCBS · STUDENT ACADEMIC PORTAL</div>
+      <h1>Academic Progress Dashboard</h1>
+      <p>Degree audit, course eligibility, semester planning and GPA tracking.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="printBtn" class="btn btn-primary ghost" data-print-title="Academic Study Plan"
+        data-print-subtitle="Student Academic Summary">
+        Print</button>
+      <div class="actions">
+        <button id="exportBackupBtn" class="btn backup-export">
+          <span>↓</span> Export backup
+        </button>
+
+        <button id="importBackupBtn" class="btn backup-import">
+          <span>↑</span> Import backup
+        </button>
+
+        <input type="file" id="backupSaveFileInput" accept=".txt,text/plain" hidden>
+      </div>
+      <button id="saveBtn" class="btn">Save changes</button>
+      <button id="clearBtn" class="btn danger">Clear saved data</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="profile panel">
+      <div>
+        <span class="eyebrow">STUDENT PROFILE</span>
+        <h2 id="studentName"></h2>
+        <p id="studentMeta"></p>
+      </div>
+      <div class="level-box">
+        <span class="muted" data-print-ignore>Calculated level</span>
+        <strong id="levelNow">Freshman</strong>
+        <small id="levelBasis" data-print-ignore></small>
+        <button class="btn ghost" id="editProfile" data-print-ignore>Edit profile</button>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">DEGREE AUDIT</span>
+          <h2>Requirements & complete course list</h2>
+          <p data-print-ignore>Required and optional courses are labelled. Change status, credits and grade to update
+            all totals and GPA. Hide less-preferred courses and restore them whenever needed.</p>
+        </div>
+        <input id="search" placeholder="Search course or code…">
+      </div>
+      <div class="legend" data-print-ignore>
+        <span class="badge done">Completed / Transfer / Exempt</span>
+        <span class="badge ip">In progress</span>
+        <span class="badge planned">Planned</span>
+        <span class="badge todo">Not started</span>
+        <span class="badge failed">Failed</span>
+        <span class="badge required">Required</span>
+        <span class="badge optional">Optional</span>
+        <span class="badge hidden">Hidden</span>
+      </div>
+      <div id="requirements"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head" data-print-ignore>
+        <div>
+          <span class="eyebrow">SEMESTER PLANNER</span>
+          <h2>What can I take?</h2>
+          <p>Adding a course to Current semester changes its status to IP. Next-semester eligibility assumes successful
+            completion of current IP courses.</p>
+        </div>
+        <button class="btn" id="addTerm">Add semester</button>
+      </div>
+      <div id="currentSemesterPlanner"></div>
+      <div id="eligibility"></div>
+      <div id="planner"></div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">COURSE PREREQUISITE MAP</span>
+      <details>
+        <summary>
+          <h2 style="display: inline-block;">Course sequence & prerequisite tree</h2>
+        </summary>
+        <div class="section-head">
+          <div>
+            <p>Explore how courses depend on earlier courses. Each course is shown only once; required courses
+              are prioritized when a course has multiple possible prerequisite paths.</p>
+          </div>
+          <button class="btn ghost" id="toggleOptionalTree">Hide optional courses</button>
+        </div>
+        <div id="prerequisiteTree"></div>
+      </details>
+    </section>
+
+    <section class="panel" data-print-ignore>
+      <span class="eyebrow">GRADE & GPA</span>
+      <details>
+        <summary>
+          <h2 style="display: inline-block;">Grade scale</h2>
+        </summary>
+        <p class="muted">GPA uses completed letter-graded courses only. Transfer and exempt credits count toward earned
+          credits but are excluded from GPA.</p>
+        <div class="grade-scale" id="gradeScale"></div>
+        <div class="gpa-note" id="gpaDetails"></div>
+      </details>
+    </section>
+
+    <section class="panel" data-print-ignore>
+      <span class="eyebrow">INSIGHTS</span>
+      <details>
+        <summary>
+          <h2 style="display: inline-block;">Progress recommendations</h2>
+        </summary>
+        <div id="recommendations"></div>
+      </details>
+    </section>
+
+    <footer>
+      <style>
+
+        .hoverinfoblock{
+          display: none;
+          padding: 0px 0px 10px 0px;
+          position: absolute;
+          width: 450px;
+          transform: translate(20%,-105%);
+        }
+
+        .hoverinfoblock div{
+          color: rgb(0, 0, 0);
+          text-align: left;
+          width: 450px;
+          box-shadow: 0px 0px 8px #0000002b;
+          background-color: azure;
+          padding: 10px;
+          border: 1px solid;
+          border-radius: 4px;
+        }
+        
+        .hoverinfo:hover .hoverinfo{
+          color: green;
+        }
+
+        .hoverinfo:hover .hoverinfoblock{
+          display: block;
+        }
+      </style>
+       <span title="" class="hoverinfo"><u>MCBS Academic Planner</u>
+        <div class="hoverinfoblock">
+        <div>
+        <p>
+          MCBS Academic Planner
+          <br>
+          Designed and developed by <strong>Ayoub Al-Habsi</strong>
+        </p>
+        <p>
+          This project was created to help students monitor their
+          academic progress, understand degree requirements, track
+          GPA and credits, review course prerequisites, and plan
+          future semesters more effectively.
+        </p>
+        <p>
+          My hope is that this tool makes academic planning clearer,
+          more organized, and more accessible, helping students make
+          informed decisions throughout their studies.
+        </p>
+        <small>
+          Independent student project. Not an official MCBS system.
+          Always confirm academic requirements and registration
+          information with MCBS and your academic advisor.
+        </small>
+        <br>
+        <a href="https://github.com/as9459/MCBS-Academic-Planner">github.com</a>
+        </div>
+      </div>
+      </span> 🛈 · Prerequisite checks are advisory. Confirm course availability and graduation requirements
+      with your academic advisor.
+      
+      
+    </footer>
+    <!--
+      MCBS Academic Planner
+      Designed and developed by Ayoub Al-Habsi.
+      An independent academic planning project created to help
+      MCBS students understand their academic progress, organize
+      their courses, and plan their upcoming semesters.
+
+    -->
+  </main>
+
+  <dialog id="profileDialog" data-print-ignore>
+    <form method="dialog" id="profileForm">
+      <h2>Edit student profile</h2>
+      <label>Full name<input name="name" required></label>
+      <label>Student ID<input name="id"></label>
+      <label>Program<input name="program"></label>
+      <label>Academic advisor<input name="advisor"></label>
+      <label>Degree credits<input name="degreeCredits" type="number" min="1"></label>
+
+      <menu>
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn" id="profileApply" value="default">Apply</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    /* ============================================================
+   1. INITIAL STUDENT DATA
+   ============================================================ */
+
+    let INITIAL_STUDENT = {
+      name: "student nice name",
+      id: "200000002",
+      program: "Catalogue Year.",
+      advisor: "advisor name",
+      degreeCredits: 60
+    };
+
+    let INITIAL_STUDENT_COURSES = [
+      // FOUNDATION
+      { code: "COSC 10", grade: "A" },
+      { code: "MATH 10", grade: "A" },
+      { code: "MATH 21", grade: "A" },
+      { code: "ENRW 30", grade: "A" },
+      { code: "ENLS 30", grade: "A" },
+      { code: "ENGS 30", grade: "A" },
+
+      //Earlier semester
+
+      //Current semester
+      { code: "ENG 101", grade: "IP" }
+    ];
+  </script>
+  <!-- <script src="student_info.js"></script> -->
+  <script>
+
+
+    /* ============================================================
+       2. INITIAL COURSE DATA
+    
+       Status values:
+       ""   = Not started
+       IP   = In progress
+       TR   = Transfer
+       Ex   = Exempt
+       A-F  = Final grade
+    
+       Credits not supplied by the original audit are initialized
+       to zero and can be edited by the user.
+       ============================================================ */
+
+    const INITIAL_COURSES = [
+
+      // FOUNDATION
+      { id: 1, category: "Foundation", code: "COSC 10", title: "Fundamentals of Computing", grade: "", credits: 0, required: true, prereq: "" },
+      { id: 2, category: "Foundation", code: "MATH 10", title: "Basic Mathematics", grade: "", credits: 0, required: true, prereq: "" },
+      { id: 3, category: "Foundation", code: "MATH 21", title: "Pure mathematics", grade: "", credits: 0, required: true, prereq: "(MATH 10)" },
+      { id: 4, category: "Foundation", code: "ENRW 30", title: "Reading & Writing", grade: "", credits: 0, required: true, prereq: "" },
+      { id: 5, category: "Foundation", code: "ENLS 30", title: "Listening & Speaking", grade: "", credits: 0, required: true, prereq: "" },
+      { id: 6, category: "Foundation", code: "ENGS 30", title: "General Study Skills", grade: "", credits: 0, required: true, prereq: "" },
+      // COMMUNICATION SKILLS
+
+      { id: 7, category: "Communication Skills", code: "ENG 101", title: "English Composition I", grade: "", credits: 0, required: true, prereq: "(ENGS 30,ENLS 30,ENRW 30)" },
+      { id: 8, category: "Communication Skills", code: "ENG 102", title: "English Composition II", grade: "", credits: 0, required: true, prereq: "(ENG 101)" },
+
+      // MATHEMATICS REQUIREMENTS
+
+      { id: 9, category: "Mathematics Requirements", code: "MAT 105", title: "Basic Probability and Statistics", grade: "", credits: 3, required: true, prereq: "(MATH 20) OR (MATH 21)" },
+      { id: 10, category: "Mathematics Requirements", code: "MAT 255", title: "Discrete Mathematics", grade: "", credits: 0, required: true, prereq: "(MAT 175) OR (MAT 100,COSC 1301) OR (MAT 90,CPT 182) OR (MAT 80)" },
+      { id: 11, category: "Mathematics Requirements", code: "MAT 80", title: "Analytical Geometry & Calculus I", grade: "", credits: 5, required: true, prereq: "(MATH 20) OR (MATH 21)" },
+      { id: 12, category: "Mathematics Requirements", code: "MAT 035", title: "Trigonometry", grade: "", credits: 2, required: false, prereq: "(MAT 100)" },
+
+      // SOCIAL SCIENCES
+
+      { id: 13, category: "Social Sciences", code: "ENT 201", title: "A Entrepreneurship: Creativity and Innovation", grade: "", credits: 0, required: true, prereq: "" },
+      { id: 14, category: "Social Sciences", code: "ARA 100", title: "Elementary Arabic for Non-Arabic Speakers", grade: "", credits: 0, required: false, prereq: "" },
+      { id: 15, category: "Social Sciences", code: "ARA 110", title: "Arabic for Native Speakers", grade: "", credits: 0, required: false, prereq: "" },
+      { id: 16, category: "Social Sciences", code: "COM 030", title: "Interpersonal Communication", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 17, category: "Social Sciences", code: "COM 040", title: "Intercultural Communications", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 18, category: "Social Sciences", code: "COM 070", title: "Introduction to Cinema", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 19, category: "Social Sciences", code: "COM 200", title: "Topics in Media", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 20, category: "Social Sciences", code: "EDU 132", title: "Personal Health", grade: "", credits: 0, required: false, prereq: "" },
+      { id: 21, category: "Social Sciences", code: "ENG 105", title: "Introduction to Public Speaking", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 22, category: "Social Sciences", code: "ENG 112", title: "Topics in Writing", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 23, category: "Social Sciences", code: "ENG 120", title: "Introduction to Literature", grade: "", credits: 0, required: false, prereq: "(ENG 101)" },
+      { id: 24, category: "Social Sciences", code: "ENG 140", title: "World Literature", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 25, category: "Social Sciences", code: "ENG 280", title: "Topics in Arabic Literature", grade: "", credits: 0, required: false, prereq: "(ENG 102,ENG 120)" },
+      { id: 26, category: "Social Sciences", code: "HERT 102", title: "Heritage Tourism and Resources in Oman", grade: "", credits: 0, required: false, prereq: "(ENG 101)" },
+      { id: 27, category: "Social Sciences", code: "HIST 100", title: "History of Islamic Science", grade: "", credits: 0, required: false, prereq: "" },
+      { id: 28, category: "Social Sciences", code: "HIST 200", title: "Topics in Contemporary world Civilization", grade: "", credits: 0, required: false, prereq: "(ENG 101)" },
+      { id: 29, category: "Social Sciences", code: "HIST 250", title: "Islam in the Modern World", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 30, category: "Social Sciences", code: "HUMN 2100", title: "Introduction to Islamic Economics, Banking and Finance", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 31, category: "Social Sciences", code: "PHIL 154", title: "Business Ethics", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 32, category: "Social Sciences", code: "PHIL 160", title: "Formal Logic", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 33, category: "Social Sciences", code: "PHIL 190", title: "Philosophy of Religion", grade: "", credits: 0, required: false, prereq: "" },
+      { id: 34, category: "Social Sciences", code: "PHIL 2310", title: "Personal and Professional Ethics", grade: "", credits: 0, required: false, prereq: "(ENG 101)" },
+      { id: 35, category: "Social Sciences", code: "PHIL 258", title: "Ethics & Computers", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 36, category: "Social Sciences", code: "POLSCI 140", title: "Public Administration", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 37, category: "Social Sciences", code: "POLSCI 1820", title: "Global Issues", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 38, category: "Social Sciences", code: "PSYCH 003", title: "Introduction to Psychology", grade: "", credits: 0, required: false, prereq: "(ENG 101)" },
+      { id: 39, category: "Social Sciences", code: "SOC 10", title: "Introduction to Sociology", grade: "", credits: 0, required: false, prereq: "(ENG 101)" },
+      { id: 40, category: "Social Sciences", code: "SOC 120", title: "Social Issues", grade: "", credits: 0, required: false, prereq: "(ENG 102,SOC 10)" },
+      { id: 41, category: "Social Sciences", code: "SOC 1311", title: "Social Change", grade: "", credits: 0, required: false, prereq: "(ENG 102,SOC 10)" },
+      { id: 42, category: "Social Sciences", code: "SOC 140", title: "Critical Thinking", grade: "", credits: 0, required: false, prereq: "(ENG 102)" },
+      { id: 43, category: "Social Sciences", code: "SOSD 1000", title: "Introduction to Sustainable Development", grade: "", credits: 0, required: false, prereq: "(ENG 101)" },
+
+      // ELECTIVES
+
+      { id: 44, category: "Electives", code: "CPT 170", title: "Programming with Visual Basic", grade: "", credits: 0, required: false, prereq: "(COSC 10)" },
+      { id: 45, category: "Electives", code: "CPT 241", title: "Computer System Architecture and Organization II", grade: "", credits: 0, required: false, prereq: "(CPT 240) OR (COSC 1330)" },
+      { id: 46, category: "Electives", code: "CPT 274", title: "Object Oriented Programming with C++", grade: "", credits: 0, required: false, prereq: "(CPT 182)" },
+      { id: 47, category: "Electives", code: "CPT 275", title: "Advance Programming Techniques", grade: "", credits: 0, required: false, prereq: "(COSC 1301) OR (CPT 220) OR (CPT 182)" },
+      { id: 48, category: "Electives", code: "CPT 278", title: "Design & Analysis of Algorithm", grade: "", credits: 0, required: false, prereq: "(CPT 220)" },
+      { id: 49, category: "Electives", code: "ICT 128", title: "Web Application Techniques", grade: "", credits: 0, required: false, prereq: "(ICT 101) OR (CPT 182) OR (COSC 1300) OR (COSC 1301)" },
+      { id: 50, category: "Electives", code: "ISYS 2301", title: "Enterprise Architecture and Systems", grade: "", credits: 0, required: false, prereq: "(ICT 101) OR (MIS 224) OR (COSC 1300) OR (CPT 182)" },
+      { id: 51, category: "Electives", code: "ISYS 2310", title: "IT Infrastructure", grade: "", credits: 0, required: false, prereq: "(COSC 1300) OR (COSC 1301)" },
+
+      // RELATED AREA REQUIREMENTS
+
+      { id: 52, category: "Related Area Requirements", code: "PHYS 1401", title: "Physics I", grade: "", credits: 4, required: true, prereq: "(MAT 80) OR (MAT 100) OR (MAT 90)" },
+
+      // CORE REQUIREMENTS
+
+      { id: 53, category: "Core Requirements", code: "COSC 1301", title: "Object Oriented Programming I", grade: "", credits: 3, required: true, prereq: "(CPT 182) OR (CPT 170) OR (COSC 10)" },
+      { id: 54, category: "Core Requirements", code: "COSC 1330", title: "Computer Architecture and Organization", grade: "", credits: 0, required: true, prereq: "(CPT 182) OR (ICT 101) OR (COSC 1301)" },
+      { id: 55, category: "Core Requirements", code: "COSC 2320", title: "Database Management System", grade: "", credits: 3, required: true, prereq: "(CPT 182) OR (MIS 224) OR (COSC 1301) OR (COSC 1330)" },
+      { id: 56, category: "Core Requirements", code: "COSC 2325", title: "Data Communication and Networks", grade: "", credits: 0, required: true, prereq: "(ICT 130) OR (COSC 1330) OR (COSC 2320,ICT 205)" },
+      { id: 57, category: "Core Requirements", code: "CPT 182", title: "Programming in C", grade: "", credits: 0, required: true, prereq: "(COSC 10)" },
+      { id: 58, category: "Core Requirements", code: "CPT 220", title: "Programming & Data Structures", grade: "", credits: 3, required: true, prereq: "(CPT 182) OR (COSC 1301)" },
+      { id: 59, category: "Core Requirements", code: "ICT 205", title: "Software Engineering", grade: "", credits: 3, required: true, prereq: "(ICT 130) OR (CPT 182) OR (CPT 170,COSC 1301) OR (COSC 2301)" }
+    ];
+
+
+    /* ============================================================
+       3. DEGREE REQUIREMENTS
+       ============================================================ */
+
+    const CATEGORY_TARGETS = {
+      "Foundation": 0,
+      "Communication Skills": 6,
+      "Mathematics Requirements": 11,
+      "Social Sciences": 9,
+      "Electives": 9,
+      "Related Area Requirements": 4,
+      "Core Requirements": 21
+    };
+
+
+    /* ============================================================
+       4. GRADE SCALE
+       ============================================================ */
+
+    const GRADE_SCALE = [
+      ["A", 90, 100, 4.0],
+      ["A-", 87, 89, 3.7],
+      ["B+", 83, 86, 3.3],
+      ["B", 80, 82, 3.0],
+      ["B-", 77, 79, 2.7],
+      ["C+", 73, 76, 2.3],
+      ["C", 70, 72, 2.0],
+      ["C-", 67, 69, 1.7],
+      ["D+", 63, 66, 1.3],
+      ["D", 60, 62, 1.0],
+      ["D-", 57, 59, 0.7],
+      ["F", 0, 56, 0.0]
+    ];
+
+    const GRADE_POINTS = Object.fromEntries(
+      GRADE_SCALE.map(item => [item[0], item[3]])
+    );
+
+
+    /* ============================================================
+       5. ACADEMIC LEVELS
+       ============================================================ */
+
+    const LEVEL_BANDS = {
+      Freshman: "0–29",
+      Sophomore: "30–59",
+      Junior: "60–89",
+      Senior: "90–120"
+    };
+
+
+    /* ============================================================
+       6. STORAGE AND STATE
+       ============================================================ */
+
+    const STORAGE_KEY = "mcbs-academic-dashboard-v3";
+
+    function createInitialState() {
+      // const initial_student_courses = INITIAL_STUDENT_COURSES;
+
+      const studentByCode = new Map(
+        INITIAL_STUDENT_COURSES.map(s => [s.code, s])
+      );
+
+      const initial_courses = INITIAL_COURSES.map(c => {
+        const s = studentByCode.get(c.code);
+        return s ? { ...c, grade: s.grade ?? c.grade } : structuredClone(c);
+      });
+      return {
+        student: structuredClone(INITIAL_STUDENT),
+        courses: structuredClone(initial_courses),
+
+        // Index 0 is always Current semester.
+        // Current semester courses are represented by IP status.
+        terms: [
+          {
+            id: 1,
+            name: "Current semester",
+            courses: []
+          },
+          {
+            id: 2,
+            name: "Next semester",
+            courses: []
+          },
+          {
+            id: 3,
+            name: "Following semester",
+            courses: []
+          }
+        ],
+
+        hiddenCourseIds: []
+      };
+    }
+
+    let state = createInitialState();
+
+
+    /* ============================================================
+       7. GENERAL HELPERS
+       ============================================================ */
+
+    const $ = selector => document.querySelector(selector);
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    // const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function normalizeCode(value) {
+      return String(value || "")
+        .toUpperCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function toast(message) {
+      const element = $("#toast");
+
+      if (!element) return;
+
+      element.textContent = message;
+      element.classList.add("show");
+
+      clearTimeout(toast.timer);
+
+      toast.timer = setTimeout(() => {
+        element.classList.remove("show");
+      }, 2800);
+    }
+
+    function getCourse(id) {
+      return state.courses.find(
+        course => course.id === Number(id)
+      );
+    }
+
+    function getTerm(id) {
+      return state.terms.find(
+        term => term.id === Number(id)
+      );
+    }
+
+
+    /* ============================================================
+       8. COURSE STATUS HELPERS
+       ============================================================ */
+
+    function isLetterGrade(course) {
+      return Object.prototype.hasOwnProperty.call(
+        GRADE_POINTS,
+        course.grade
+      );
+    }
+
+    function isIP(course) {
+      return course.grade === "IP";
+    }
+
+    function isTransfer(course) {
+      return course.grade === "TR";
+    }
+
+    function isExempt(course) {
+      return course.grade === "EX";
+    }
+
+    function isFailed(course) {
+      return course.grade === "F";
+    }
+
+    function isPassed(course) {
+      return (
+        isTransfer(course) ||
+        isExempt(course) ||
+        (isLetterGrade(course) && !isFailed(course))
+      );
+    }
+
+    function isHidden(course) {
+      return state.hiddenCourseIds.includes(course.id);
+    }
+
+    function isScheduled(course) {
+      return state.terms
+        .slice(1)
+        .some(term => term.courses.includes(course.id));
+    }
+
+    function courseStatus(course) {
+      if (isPassed(course)) return "done";
+      if (isIP(course)) return "ip";
+      if (isFailed(course)) return "failed";
+      if (isScheduled(course)) return "planned";
+
+      return "todo";
+    }
+
+    function getStatusLabel(course) {
+      const labels = {
+        done: "Completed",
+        ip: "In progress",
+        failed: "Failed",
+        planned: "Planned",
+        todo: "Not started"
+      };
+
+      return labels[courseStatus(course)];
+    }
+
+
+
+    function isCategoryComplete(category) {
+      const summary = getCategorySummary(category);
+      return summary.isComplete;
+    }
+
+    /* ============================================================
+       9. CREDIT CALCULATIONS
+       ============================================================ */
+
+    function getCourseCredits(course) {
+      const credits = Number(course.credits) || 0;
+
+      if (credits > 0) return credits;
+
+      /*
+        A provisional estimate of 3 credits is used when
+        an IP or graded course has no credit value entered.
+    
+        The user can replace this estimate in the Credits field.
+      */
+
+      if (
+        isIP(course) ||
+        isLetterGrade(course) ||
+        isTransfer(course)
+      ) {
+        return 3;
+      }
+
+      return 0;
+    }
+
+    function getEarnedCredits(course) {
+      if (!isPassed(course)) return 0;
+
+      return Number(course.credits) || 0;
+    }
+
+    function getCourseIPCredits(course) {
+      if (!isIP(course)) return 0;
+
+      return getCourseCredits(course);
+    }
+
+    function getCourseScheduledCredits(course) {
+      if (!isScheduled(course)) return 0;
+
+      return getCourseCredits(course);
+    }
+
+    /* ============================================================
+       10. LEVEL CALCULATION
+       ============================================================ */
+
+    function getLevel(credits) {
+      if (credits >= 90) return "Senior";
+      if (credits >= 60) return "Junior";
+      if (credits >= 30) return "Sophomore";
+
+      return "Freshman";
+    }
+
+
+    /* ============================================================
+       11. GPA CALCULATION
+       ============================================================ */
+
+    function calculateGPA() {
+      const gradedCourses = state.courses.filter(course =>
+        isLetterGrade(course) &&
+        Number(course.credits) > 0
+      );
+
+      const totalHours = gradedCourses.reduce(
+        (sum, course) => sum + Number(course.credits),
+        0
+      );
+
+      const qualityPoints = gradedCourses.reduce(
+        (sum, course) =>
+          sum +
+          Number(course.credits) *
+          GRADE_POINTS[course.grade],
+        0
+      );
+
+      return {
+        totalHours,
+        qualityPoints,
+        gpa: totalHours > 0
+          ? qualityPoints / totalHours
+          : null,
+        courses: gradedCourses
+      };
+    }
+
+
+    /* ============================================================
+       12. TOTAL ACADEMIC CALCULATIONS
+       ============================================================ */
+
+    function calculateTotals() {
+      const earned = state.courses.reduce(
+        (sum, course) =>
+          sum + getEarnedCredits(course),
+        0
+      );
+
+      const ip = state.courses.reduce(
+        (sum, course) =>
+          sum + getCourseIPCredits(course),
+        0
+      );
+
+      const degree = Math.max(
+        1,
+        Number(state.student.degreeCredits) || 60
+      );
+
+      const remaining = Math.max(
+        0,
+        degree - earned
+      );
+
+      const projectedEarned = earned + ip;
+
+      const gpaData = calculateGPA();
+
+      return {
+        earned,
+        ip,
+        degree,
+        remaining,
+
+        completionPercentage: Math.min(
+          100,
+          earned / degree * 100
+        ),
+
+        projectedEarned,
+
+        currentLevel: getLevel(earned),
+
+        projectedLevel: getLevel(projectedEarned),
+
+        gpa: gpaData.gpa,
+
+        gpaHours: gpaData.totalHours,
+
+        qualityPoints: gpaData.qualityPoints
+      };
+    }
+
+
+    /* ============================================================
+       13. COURSE PREREQUISITE ENGINE
+    
+       Supported syntax:
+       (COURSE A) OR (COURSE B)
+       (COURSE A, COURSE B)
+    
+       OR means one alternative path is enough.
+       Commas inside one group mean all courses are required.
+    
+       Important:
+       Current IP courses are NOT completed prerequisites.
+       They are assumed passed only when planning a future term.
+       ============================================================ */
+
+    function getPrerequisiteGroups(course) {
+      const raw = String(course.prereq || "").trim();
+
+      if (!raw) return [];
+
+      return raw
+        .split(/\s+OR\s+/i)
+        .map(group => {
+          const matches = [
+            ...group.matchAll(
+              /([A-Z][A-Z0-9]*\s*\d+[A-Z0-9]*)/gi
+            )
+          ];
+
+          return matches.map(match =>
+            normalizeCode(match[1])
+          );
+        })
+        .filter(group => group.length > 0);
+    }
+
+    function isPrerequisiteGroupSatisfied(
+      group,
+      assumedPassedIds = new Set()
+    ) {
+      return group.every(code => {
+        const prerequisiteCourse = state.courses.find(
+          course =>
+            normalizeCode(course.code) === code
+        );
+
+        /*
+          An unknown course is not automatically treated
+          as completed. Its requirement must be checked
+          manually with the advisor.
+        */
+
+        if (!prerequisiteCourse) {
+          return false;
+        }
+
+        return (
+          isPassed(prerequisiteCourse) ||
+          assumedPassedIds.has(prerequisiteCourse.id)
+        );
+      });
+    }
+
+    function prerequisiteSatisfied(
+      course,
+      assumedPassedIds = new Set()
+    ) {
+      const groups = getPrerequisiteGroups(course);
+
+      if (!groups.length) return true;
+
+      return groups.some(group =>
+        isPrerequisiteGroupSatisfied(
+          group,
+          assumedPassedIds
+        )
+      );
+    }
+
+    function getPrerequisiteStatus(
+      course,
+      assumedPassedIds = new Set()
+    ) {
+      const groups = getPrerequisiteGroups(course);
+
+      if (!groups.length) {
+        return {
+          satisfied: true,
+          missing: []
+        };
+      }
+
+      const satisfied = groups.some(group =>
+        isPrerequisiteGroupSatisfied(
+          group,
+          assumedPassedIds
+        )
+      );
+
+      if (satisfied) {
+        return {
+          satisfied: true,
+          missing: []
+        };
+      }
+
+      const firstGroup = groups[0];
+
+      const missing = firstGroup.filter(code => {
+        const prerequisiteCourse = state.courses.find(
+          course =>
+            normalizeCode(course.code) === code
+        );
+
+        return (
+          !prerequisiteCourse ||
+          (
+            !isPassed(prerequisiteCourse) &&
+            !assumedPassedIds.has(prerequisiteCourse.id)
+          )
+        );
+      });
+
+      return {
+        satisfied: false,
+        missing
+      };
+    }
+
+
+    /* ============================================================
+       14. PLANNED COURSE HELPERS
+       ============================================================ */
+
+    function getPlannedIds() {
+      return new Set(
+        state.terms
+          .slice(1)
+          .flatMap(term => term.courses || [])
+      );
+    }
+
+    function getCurrentIPCourses() {
+      return state.courses.filter(isIP);
+    }
+
+    function getFutureScheduledCourses() {
+      const ids = getPlannedIds();
+
+      return state.courses.filter(course =>
+        ids.has(course.id)
+      );
+    }
+
+
+    /* ============================================================
+       15. CATEGORY CREDIT SUMMARY
+       ============================================================ */
+
+    function getCategorySummary(category) {
+      const courses = state.courses.filter(
+        course => course.category === category
+      );
+
+      const requiredCredits = Math.max(
+        0,
+        Number(CATEGORY_TARGETS[category]) || 0
+      );
+
+      const earnedCredits = courses.reduce(
+        (sum, course) => sum + getEarnedCredits(course), 0
+      );
+
+      const ipCredits = courses.reduce(
+        (sum, course) => sum + getCourseIPCredits(course), 0
+      );
+
+      const plannedIds = getPlannedIds();
+      const plannedCredits = courses.reduce((sum, course) => {
+        if (!plannedIds.has(course.id) || isPassed(course) || isIP(course)) {
+          return sum;
+        }
+        return sum + (getCourseCredits(course) || 3);
+      }, 0);
+
+      const allocatedCredits = earnedCredits + ipCredits + plannedCredits;
+      const remainingCredits = Math.max(0, requiredCredits - (earnedCredits + ipCredits));
+
+      return {
+        requiredCredits,
+        earnedCredits,
+        ipCredits,
+        plannedCredits,
+        allocatedCredits,
+        remainingCredits,
+        isComplete: (requiredCredits == earnedCredits) || (requiredCredits > 0 && (remainingCredits - plannedCredits) <= 0),
+        hasTarget: requiredCredits > 0
+      };
+    }
+
+
+
+    /* ============================================================
+       16. CURRENT SEMESTER ELIGIBILITY
+       ============================================================ */
+
+    function getCurrentSemesterAvailableCourses() {
+      const assumedPassed = new Set(
+        state.courses
+          .filter(isPassed)
+          .map(course => course.id)
+      );
+
+      const scheduled = getPlannedIds();
+
+      return state.courses.filter(course =>
+        !isHidden(course) &&
+        !isCategoryComplete(course.category) &&
+        !isPassed(course) &&
+        !isIP(course) &&
+        !scheduled.has(course.id) &&
+        prerequisiteSatisfied(course, assumedPassed)
+      );
+    }
+
+
+    /* ============================================================
+       17. FUTURE SEMESTER ELIGIBILITY
+       ============================================================ */
+
+    function getNextSemesterAssumptions(termIndex) {
+      const assumedPassed = new Set(
+        state.courses
+          .filter(isPassed)
+          .map(course => course.id)
+      );
+
+      /*
+        Assume all current IP courses will be passed.
+        This assumption is for planning only.
+        It does NOT change their actual status.
+      */
+
+      state.courses
+        .filter(isIP)
+        .forEach(course => {
+          assumedPassed.add(course.id);
+        });
+
+      /*
+        Assume courses in earlier future semesters
+        are completed before later semesters begin.
+      */
+
+      for (let index = 1; index < termIndex; index++) {
+        const term = state.terms[index];
+
+        if (!term) continue;
+
+        term.courses.forEach(id => {
+          assumedPassed.add(id);
+        });
+      }
+
+      return assumedPassed;
+    }
+
+    function getEligibleCoursesForTerm(termIndex) {
+      const term = state.terms[termIndex];
+
+      if (!term || termIndex === 0) {
+        return [];
+      }
+
+      const assumedPassed =
+        getNextSemesterAssumptions(termIndex);
+
+      const scheduledElsewhere = new Set();
+
+      state.terms.forEach((otherTerm, index) => {
+        if (index === termIndex) return;
+
+        otherTerm.courses.forEach(id => {
+          scheduledElsewhere.add(id);
+        });
+      });
+
+
+      return state.courses.filter(course => {
+        return !isHidden(course) &&
+          !isCategoryComplete(course.category) &&
+          !isPassed(course) &&
+          !isIP(course) &&
+          !scheduledElsewhere.has(course.id) &&
+          !term.courses.includes(course.id) &&
+          prerequisiteSatisfied(course, assumedPassed);
+      });
+    }
+
+
+    /* ============================================================
+       18. GLOBAL AVAILABLE COURSE LISTS
+       ============================================================ */
+
+    function getCurrentAvailableCourses() {
+      return getCurrentSemesterAvailableCourses();
+    }
+
+    function getFollowingSemesterAvailableCourses() {
+      return getEligibleCoursesForTerm(1);
+    }
+
+
+    /* ============================================================
+       19. COURSE STATUS AND BADGE RENDERING
+       ============================================================ */
+
+    function renderStatusBadge(course) {
+      const status = courseStatus(course);
+
+      const labels = {
+        done: "Completed",
+        ip: "In Progress",
+        planned: "Planned",
+        todo: "Not Started",
+        failed: "Failed"
+      };
+
+      return `
+    <span class="badge ${status}">
+      ${labels[status]}
+    </span>
+  `;
+    }
+
+    function renderCourseTypeBadge(course) {
+      return course.required
+        ? `<span class="badge required">Required</span>`
+        : `<span class="badge optional">Optional</span>`;
+    }
+
+
+    /* ============================================================
+       20. COURSE CATEGORY GROUPING
+       ============================================================ */
+
+    function getCategories() {
+      return [
+        ...new Set(
+          state.courses.map(course => course.category)
+        )
+      ];
+    }
+
+
+    /* ============================================================
+       21. STUDENT PROFILE RENDERING
+       ============================================================ */
+
+    function renderStudentProfile() {
+      const student = state.student;
+      const totals = calculateTotals();
+
+      const nameElement = $("#studentName");
+      const metaElement = $("#studentMeta");
+      const levelElement = $("#levelNow");
+      const basisElement = $("#levelBasis");
+
+      if (nameElement) {
+        nameElement.textContent = student.name;
+      }
+
+      if (metaElement) {
+        metaElement.textContent =
+          `ID ${student.id} · ${student.program} · Advisor: ${student.advisor}`;
+      }
+
+      if (levelElement) {
+        levelElement.textContent =
+          totals.currentLevel;
+      }
+
+      if (basisElement) {
+        basisElement.textContent =
+          `${totals.earned} earned credits · ${LEVEL_BANDS[totals.currentLevel]} credits`;
+      }
+
+      if (levelElement) {
+        levelElement.title =
+          `Projected level after passing IP courses: ${totals.projectedLevel}`;
+      }
+    }
+
+
+    /* ============================================================
+       22. DASHBOARD STATISTICS
+       ============================================================ */
+
+    function renderStatistics() {
+      const container = $("#stats");
+
+      if (!container) return;
+
+      const totals = calculateTotals();
+
+      const cards = [
+        {
+          label: "Credits earned",
+          value: `${totals.earned} / ${totals.degree}`,
+          percentage: totals.completionPercentage
+        },
+        {
+          label: "Credits in progress",
+          value: `${totals.ip} credits`
+        },
+        {
+          label: "Credits remaining",
+          value: `${totals.remaining} credits`
+        },
+        {
+          label: "Degree completion",
+          value: `${totals.completionPercentage.toFixed(1)}%`,
+          percentage: totals.completionPercentage
+        },
+        {
+          label: "GPA",
+          value: totals.gpa === null
+            ? "—"
+            : totals.gpa.toFixed(2)
+        }
+      ];
+
+      container.innerHTML = cards.map(card => `
+    <div class="stat">
+      <small>${escapeHTML(card.label)}</small>
+      <strong>${escapeHTML(card.value)}</strong>
+
+      ${card.percentage !== undefined
+          ? `
+            <div class="meter">
+              <span style="width:${card.percentage}%"></span>
+            </div>
+          `
+          : ""
+        }
+    </div>
+  `).join("");
+    }
+
+
+    /* ============================================================
+       23. COURSE GRADE OPTIONS
+       ============================================================ */
+
+    function getGradeOptions(selectedGrade) {
+      const options = [
+        ["", "Not started"],
+        ["IP", "In progress"],
+        ["TR", "Transfer credit"],
+        ["EX", "Exempt"],
+
+        ...GRADE_SCALE.map(grade => [
+          grade[0],
+          `${grade[0]} · ${grade[1]}–${grade[2]} (${grade[3].toFixed(1)})`
+        ])
+      ];
+
+      return options.map(option => `
+    <option
+      value="${escapeHTML(option[0])}"
+      ${selectedGrade === option[0] ? "selected" : ""}
+    >
+      ${escapeHTML(option[1])}
+    </option>
+  `).join("");
+    }
+
+
+    /* ============================================================
+       24. COURSE TABLE ROW
+       ============================================================ */
+
+    function renderCourseRow(course) {
+      const status = courseStatus(course);
+
+      return `
+    <tr class="row-${status}">
+      <td>
+        <span class="course-title">
+          ${escapeHTML(course.code)}
+          ·
+          ${escapeHTML(course.title)}
+        </span>
+      </td>
+
+      <td>
+        ${renderCourseTypeBadge(course)}
+      </td>
+
+      <td>
+        ${renderStatusBadge(course)}
+      </td>
+
+      <td>
+        <select
+          class="status"
+          data-id="${course.id}"
+          data-field="grade"
+        >
+          ${getGradeOptions(course.grade)}
+        </select>
+      </td>
+
+      <td>
+        <input
+          class="credit"
+          type="number"
+          min="0"
+          max="20"
+          step="1"
+          data-id="${course.id}"
+          data-field="credits"
+          value="${Number(course.credits) || 0}"
+        >
+      </td>
+
+      <td>
+        ${escapeHTML(course.prereq || "—")}
+      </td>
+
+      <td>
+        <button
+          class="btn ghost tiny"
+          data-hide-course="${course.id}"
+          title="Hide this course from planning"
+        >
+          Hide
+        </button>
+      </td>
+    </tr>
+  `;
+    }
+
+
+    /* ============================================================
+       25. HIDDEN COURSES
+       ============================================================ */
+
+    function renderHiddenCourses() {
+      const hiddenCourses = state.courses.filter(isHidden);
+
+      if (!hiddenCourses.length) {
+        return `
+      <div class="hidden-courses">
+        <h3>Hidden courses (0)</h3>
+        <p class="sub">No hidden courses.</p>
+      </div>
+    `;
+      }
+
+      return `
+    <div class="hidden-courses">
+    <details>
+      <summary>
+        <h3 style="display: inline-block;">Hidden courses (${hiddenCourses.length})</h3>
+      <p class="sub">
+        Hidden courses are excluded from all semester
+        planning options. Restore them whenever you want.
+      </p>
+      </summary>
+
+      ${hiddenCourses.map(course => `
+        <div class="hidden-course">
+          <span>
+            <s>
+              ${escapeHTML(course.code)}
+              ·
+              ${escapeHTML(course.title)}
+            </s>
+
+            <small>
+              ${course.required ? "Required" : "Optional"}
+              ·
+              ${escapeHTML(course.category)}
+            </small>
+          </span>
+
+          <button
+            class="btn ghost tiny"
+            data-unhide-course="${course.id}"
+          >
+            Restore
+          </button>
+        </div>
+      `).join("")}
+      
+    </details>
+    </div>
+  `;
+    }
+
+
+    /* ============================================================
+       26. COMPLETE DEGREE AUDIT
+       ============================================================ */
+
+    function renderRequirements() {
+      const container = $("#requirements");
+
+      if (!container) return;
+
+      const query = (
+        $("#search")?.value || ""
+      ).toLowerCase().trim();
+
+      const categories = getCategories();
+
+      const sections = categories.map(category => {
+        const allCourses = state.courses.filter(course =>
+          course.category === category &&
+          !isHidden(course)
+        );
+
+        const filteredCourses = allCourses.filter(course =>
+          `${course.code} ${course.title}`
+            .toLowerCase()
+            .includes(query)
+        );
+
+        if (!filteredCourses.length) return "";
+
+        const summary = getCategorySummary(category);
+
+        return `
+      <div class="group">
+
+        <details${!isCategoryComplete(category) ? " open" : ""}>
+          <summary>
+            <h3 style="display: inline-flex; width: calc( 100% - (10px * 2) + 3px);">
+              <span>${escapeHTML(category)}</span>
+
+              <span class="group-summary">
+                Required: <span class="rqCp ${summary}">${summary.requiredCredits}</span> cr
+                ·
+                Remaining: <span class="rmCp">${summary.remainingCredits}</span> cr
+                ·
+                planned: <span class="rmCp">${summary.plannedCredits}</span> cr
+                ·
+                In progress: <span class="ipCp">${summary.ipCredits}</span> cr
+                ·
+                Earned: <span class="erCp">${summary.earnedCredits}</span> cr
+              </span>
+            </h3>
+          </summary>
+          <div class="table-wrap">
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Grade</th>
+                  <th>Credits</th>
+                  <th>Prerequisites</th>
+                  <th>Preference</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                ${filteredCourses.map(renderCourseRow).join("")}
+              </tbody>
+
+            </table>
+          </div>
+
+        </details$>
+      </div>
+    `;
+      }).join("");
+
+      container.innerHTML = `
+    ${sections || `
+      <p class="muted">
+        No courses match your search.
+      </p>
+    `}
+
+    ${renderHiddenCourses()}
+  `;
+    }
+
+
+    /* ============================================================
+       27. GROUPED COURSE SELECT OPTIONS
+       ============================================================ */
+
+
+
+
+    function renderGroupedOptions(courses) {
+      const categories = [
+        ...new Set(courses.map(course => course.category))
+      ];
+
+      return categories.map(category => {
+        const categoryCourses = courses.filter(
+          course => course.category === category
+        );
+
+        return `
+      <optgroup label="${escapeHTML(category)}">
+
+        ${categoryCourses.map(course => `
+          <option value="${course.id}">
+            ${course.required ? "[Required]" : "[Optional]"}
+            ${escapeHTML(course.code)}
+            ·
+            ${escapeHTML(course.title)}
+            ·
+            ${getCourseCredits(course) || 3} cr
+          </option>
+        `).join("")}
+
+      </optgroup>
+    `;
+      }).join("");
+    }
+
+
+    /* ============================================================
+       28. CURRENT AND NEXT SEMESTER COURSE OPTIONS
+       ============================================================ */
+
+    function renderEligibilityCard(title, courses, termIndex) {
+      return `
+    <div class="elig-card">
+      <details>
+        <summary>
+          <h3 style="display: inline-block;">${escapeHTML(title)}</h3>
+
+          <p class="sub">
+            ${courses.length} eligible courses.
+          </p>
+        </summary>
+          ${courses.length
+          ? courses.map(course => `
+                <div class="course-option">
+
+                  <span>
+                    <b>${escapeHTML(course.code)}</b>
+                    ·
+                    ${escapeHTML(course.title)}
+
+                    <small>
+                      ${course.required ? "Required" : "Optional"}
+                      ·
+                      ${escapeHTML(course.category)}
+                    </small>
+                  </span>
+
+                  <button
+                    data-quick-add="${termIndex}"
+                    data-course="${course.id}"
+                  >
+                    ${termIndex === 1
+              ? "Add to current"
+              : "Add to next"}
+                  </button>
+
+                </div>
+              `).join("")
+          : `
+                <p class="muted">
+                  No eligible courses available.
+                </p>
+              `
+        }
+
+      </details>
+    </div>
+  `;
+    }
+
+
+    /* ============================================================
+       29. ELIGIBILITY DASHBOARD
+       ============================================================ */
+
+    function renderEligibility() {
+      const container = $("#eligibility");
+
+      if (!container) return;
+
+      const currentCourses =
+        getCurrentSemesterAvailableCourses();
+
+      const nextCourses =
+        getFollowingSemesterAvailableCourses();
+
+      container.innerHTML = `
+    <div class="elig-grid">
+
+    ${renderEligibilityCard(
+        "Available this semester",
+        currentCourses,
+        1
+      )}
+
+    ${renderEligibilityCard(
+        "Available next semester",
+        nextCourses,
+        2
+      )}
+
+    </div>
+  `;
+    }
+
+
+    /* ============================================================
+       30. FUTURE SEMESTER PLANNING
+       ============================================================ */
+
+    function renderCurrentSemester() {
+      const currentCourses = getCurrentIPCourses();
+
+      const totalCredits = currentCourses.reduce(
+        (sum, course) =>
+          sum + (getCourseCredits(course) || 3),
+        0
+      );
+
+      return `
+    <div class="term current-term">
+
+      <div class="term-head">
+
+        <strong>
+          Current semester · In Progress (IP)
+        </strong>
+
+        <span class="badge ip">
+          ${currentCourses.length} courses
+          ·
+          ${totalCredits} credits
+        </span>
+
+      </div>
+
+      <div class="term-courses">
+
+        ${currentCourses.length
+          ? currentCourses.map(course => `
+              <span class="chip ip-chip">
+                ${escapeHTML(course.code)}
+                ·
+                ${escapeHTML(course.title)}
+
+                <small>
+                  (${course.required ? "Required" : "Optional"})
+                </small>
+              </span>
+            `).join("")
+          : `
+              <span class="sub">
+                No courses are currently marked IP.
+              </span>
+            `
+        }
+
+      </div>
+
+      <p class="sub">
+        Current semester is based entirely on course status IP.
+        Adding a course to this semester changes its status to IP.
+        It is not stored as a separate planned course.
+      </p>
+
+    </div>
+  `;
+    }
+
+
+    function renderFutureTerm(term, index) {
+      const courses = term.courses
+        .map(id => getCourse(id))
+        .filter(Boolean);
+
+      const credits = courses.reduce(
+        (sum, course) =>
+          sum + (getCourseCredits(course) || 3),
+        0
+      );
+
+      const available =
+        getEligibleCoursesForTerm(index);
+
+      return `
+    <div class="term">
+
+      <div class="term-head">
+
+        <strong>
+          ${escapeHTML(term.name)}
+        </strong>
+
+        <div>
+
+          <span class="badge planned">
+            ${courses.length} courses
+            ·
+            ${credits} planned credits
+          </span>
+
+          <button
+            class="btn ghost tiny"
+            data-remove-term="${term.id}"
+          >
+            Remove semester
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="term-courses">
+
+        ${courses.length
+          ? courses.map(course => `
+              <span class="chip">
+
+                ${escapeHTML(course.code)}
+                ·
+                ${escapeHTML(course.title)}
+
+                <small>
+                  (${course.required ? "Required" : "Optional"})
+                </small>
+
+                <button
+                  data-unplan="${term.id}"
+                  data-course="${course.id}"
+                  title="Remove from plan"
+                >
+                  ×
+                </button>
+
+              </span>
+            `).join("")
+          : `
+              <span class="sub">
+                No courses selected yet.
+              </span>
+            `
+        }
+
+      </div>
+
+      <select data-add-course="${term.id}" data-print-ignore>
+
+        <option value="">
+          Add an eligible course…
+        </option>
+
+        ${renderGroupedOptions(available)}
+
+      </select>
+
+      <span class="sub">
+        Completed, IP, hidden, and already scheduled
+        courses are excluded.
+      </span>
+
+    </div>
+  `;
+    }
+
+
+    function renderPlanner() {
+      $("#currentSemesterPlanner").innerHTML = renderCurrentSemester();
+      const container = $("#planner");
+
+      if (!container) return;
+
+      container.innerHTML = state.terms.map(
+        (term, index) => {
+          if (index === 0) {
+            return '';
+          }
+
+          return renderFutureTerm(term, index);
+        }
+      ).join("");
+    }
+
+
+    /* ============================================================
+       31. GRADE SCALE DISPLAY
+       ============================================================ */
+
+    function renderGradeScale() {
+      const container = $("#gradeScale");
+
+      if (!container) return;
+
+      container.innerHTML = GRADE_SCALE.map(grade => `
+    <div class="grade-cell">
+
+      <strong>${grade[0]}</strong>
+
+      <span>
+        ${grade[1]}–${grade[2]}%
+      </span>
+
+      <span>
+        ${grade[3].toFixed(1)} points
+      </span>
+
+    </div>
+  `).join("");
+    }
+
+
+    /* ============================================================
+       32. GPA INFORMATION
+       ============================================================ */
+
+    function renderGPADetails() {
+      const container = $("#gpaDetails");
+
+      if (!container) return;
+
+      const data = calculateGPA();
+
+      const gpaText = data.gpa === null
+        ? "Not available"
+        : data.gpa.toFixed(2);
+
+      container.innerHTML = `
+    <b>Calculated GPA: ${gpaText}</b>
+
+    ·
+    ${data.totalHours} GPA credit hours
+
+    ·
+    ${data.qualityPoints.toFixed(2)} quality points.
+
+    Transfer and exempt courses are excluded from GPA.
+  `;
+    }
+
+
+    /* ============================================================
+       33. RECOMMENDATIONS
+       ============================================================ */
+
+    function renderRecommendations() {
+      const container = $("#recommendations");
+
+      if (!container) return;
+
+      const totals = calculateTotals();
+
+      const ipCourses = getCurrentIPCourses();
+
+      const scheduledIds = getPlannedIds();
+
+      const outstandingRequired = state.courses.filter(
+        course =>
+          course.required &&
+          !isPassed(course) &&
+          !isIP(course) &&
+          !scheduledIds.has(course.id) &&
+          !isHidden(course)
+      );
+
+      const recommendations = [];
+
+      recommendations.push(
+        `${totals.remaining} credits remain toward the ${totals.degree}-credit degree target.`
+      );
+
+      recommendations.push(
+        `Current academic level: ${totals.currentLevel} (${LEVEL_BANDS[totals.currentLevel]} credits).`
+      );
+
+      recommendations.push(
+        `If all current IP courses are passed, projected earned credits will be ${totals.projectedEarned} and projected level will be ${totals.projectedLevel}.`
+      );
+
+      if (ipCourses.length) {
+        recommendations.push(
+          `You currently have ${ipCourses.length} IP courses with an estimated total of ${totals.ip} credits.`
+        );
+      }
+
+      if (outstandingRequired.length) {
+        recommendations.push(
+          `Required courses not completed or scheduled: ${outstandingRequired
+            .slice(0, 12)
+            .map(course => course.code)
+            .join(", ")
+          }${outstandingRequired.length > 12 ? "…" : ""}.`
+        );
+      }
+
+      if (!getCurrentSemesterAvailableCourses().length) {
+        recommendations.push(
+          "No additional courses are currently eligible according to the available prerequisite data."
+        );
+      }
+
+      recommendations.push(
+        "Future-semester planning assumes successful completion of IP and previously planned courses. It does not confirm actual course offerings or registration availability."
+      );
+
+      container.innerHTML = recommendations.map(note => `
+    <div class="recommend">
+      ${escapeHTML(note)}
+    </div>
+  `).join("");
+    }
+
+
+    /* ============================================================
+       34. COMPLETE RENDER FUNCTION
+       ============================================================ */
+
+    function render() {
+      renderStudentProfile();
+      renderStatistics();
+      renderRequirements();
+      renderEligibility();
+      renderPlanner();
+      renderPrerequisiteTree();
+      renderGradeScale();
+      renderGPADetails();
+      renderRecommendations();
+    }
+
+
+    /* ============================================================
+       35. ADD COURSE TO CURRENT SEMESTER
+    
+       Current semester is not a planning list.
+       Adding a course changes its status directly to IP.
+       ============================================================ */
+
+    function addToCurrentSemester(courseId) {
+      const course = getCourse(courseId);
+
+      if (!course) {
+        toast("Course not found.");
+        return;
+      }
+
+      if (isHidden(course)) {
+        toast("Restore this hidden course before adding it.");
+        return;
+      }
+
+      if (isPassed(course)) {
+        toast("This course has already been completed.");
+        return;
+      }
+
+      if (isIP(course)) {
+        toast("This course is already in progress.");
+        return;
+      }
+
+      if (isScheduled(course)) {
+        toast("This course is already scheduled for a future semester.");
+        return;
+      }
+
+      const assumedPassed = new Set(
+        state.courses
+          .filter(isPassed)
+          .map(course => course.id)
+      );
+
+      if (!prerequisiteSatisfied(course, assumedPassed)) {
+        toast("Prerequisites are not satisfied.");
+        return;
+      }
+
+      course.grade = "IP";
+
+      if (!Number(course.credits)) {
+        course.credits = 3;
+      }
+
+      /*
+        Do not insert the course into terms[0].
+        The current semester is derived from IP status.
+      */
+
+      render();
+
+      toast(`${course.code} assigned to IP.`);
+    }
+
+
+    /* ============================================================
+       36. ADD COURSE TO A FUTURE SEMESTER
+       ============================================================ */
+
+    function addToFutureSemester(termId, courseId) {
+      const termIndex = state.terms.findIndex(
+        term => term.id === Number(termId)
+      );
+
+      if (termIndex <= 0) {
+        toast("Invalid future semester.");
+        return;
+      }
+
+      const term = state.terms[termIndex];
+      const course = getCourse(courseId);
+
+      if (!term || !course) {
+        toast("Course or semester not found.");
+        return;
+      }
+
+      if (isHidden(course)) {
+        toast("Restore this course before planning it.");
+        return;
+      }
+
+      if (isPassed(course)) {
+        toast("Completed courses cannot be planned again.");
+        return;
+      }
+
+      if (isIP(course)) {
+        toast("IP courses already belong to the current semester.");
+        return;
+      }
+
+      if (isScheduled(course)) {
+        toast("This course is already scheduled.");
+        return;
+      }
+
+      const assumedPassed =
+        getNextSemesterAssumptions(termIndex);
+
+      if (!prerequisiteSatisfied(course, assumedPassed)) {
+        toast("Prerequisites are not satisfied for this semester.");
+        return;
+      }
+
+      term.courses.push(course.id);
+
+      render();
+
+      toast(`${course.code} added to ${term.name}.`);
+    }
+
+
+    /* ============================================================
+       37. REMOVE COURSE FROM FUTURE SEMESTER
+       ============================================================ */
+
+    function removeFromFutureSemester(termId, courseId) {
+      const term = getTerm(termId);
+
+      if (!term) return;
+
+      term.courses = term.courses.filter(
+        id => id !== Number(courseId)
+      );
+
+      render();
+
+      toast("Course removed from semester plan.");
+    }
+
+
+    /* ============================================================
+       38. ADD NEW SEMESTER
+       ============================================================ */
+
+    function addSemester() {
+      const nextNumber = state.terms.length;
+
+      state.terms.push({
+        id: Date.now(),
+        name: `Semester ${nextNumber + 1}`,
+        courses: []
+      });
+
+      render();
+
+      toast("New semester added.");
+    }
+
+
+    /* ============================================================
+       39. REMOVE FUTURE SEMESTER
+       ============================================================ */
+
+    function removeSemester(termId) {
+      if (state.terms.length <= 2) {
+        toast(
+          "Keep at least Current semester and Next semester."
+        );
+
+        return;
+      }
+
+      const termIndex = state.terms.findIndex(
+        term => term.id === Number(termId)
+      );
+
+      if (termIndex <= 0) {
+        toast("Current semester cannot be removed.");
+        return;
+      }
+
+      state.terms.splice(termIndex, 1);
+
+      render();
+
+      toast("Semester removed.");
+    }
+
+
+    /* ============================================================
+       40. HIDE COURSE
+       ============================================================ */
+
+    function hideCourse(courseId) {
+      const course = getCourse(courseId);
+
+      if (!course) return;
+
+      if (isPassed(course)) {
+        toast("Completed courses cannot be hidden.");
+        return;
+      }
+
+      if (isIP(course)) {
+        toast("Courses currently in progress cannot be hidden.");
+        return;
+      }
+
+      if (isScheduled(course)) {
+        toast("Remove the course from its future semester before hiding it.");
+        return;
+      }
+
+      if (!state.hiddenCourseIds.includes(course.id)) {
+        state.hiddenCourseIds.push(course.id);
+      }
+
+      render();
+
+      toast("Course hidden. You can restore it at any time.");
+    }
+
+
+    /* ============================================================
+       41. RESTORE HIDDEN COURSE
+       ============================================================ */
+
+    function restoreCourse(courseId) {
+      state.hiddenCourseIds =
+        state.hiddenCourseIds.filter(
+          id => id !== Number(courseId)
+        );
+
+      render();
+
+      toast("Course restored.");
+    }
+
+
+    /* ============================================================
+       42. COURSE EDITING
+       ============================================================ */
+
+    function updateCourseGrade(course, grade) {
+      const oldGrade = course.grade;
+
+      course.grade = String(grade || "").toUpperCase();
+
+      /*
+        A course assigned IP belongs to Current semester.
+        A course changed from IP to a final status is removed
+        from any future planning list.
+      */
+
+      if (isIP(course) && !Number(course.credits)) {
+        course.credits = 3;
+      }
+
+      if (
+        (isLetterGrade(course) || isTransfer(course)) &&
+        !Number(course.credits)
+      ) {
+        course.credits = 3;
+      }
+
+      if (isIP(course) || isPassed(course)) {
+        state.terms.forEach(term => {
+          term.courses = term.courses.filter(
+            id => id !== course.id
+          );
+        });
+      }
+
+      if (oldGrade === "IP" && !isIP(course)) {
+        toast("Final course status updated.");
+      }
+    }
+
+    function updateCourseCredits(course, credits) {
+      const value = Number(credits);
+
+      if (!Number.isFinite(value) || value < 0) {
+        toast("Enter a valid credit value.");
+        return;
+      }
+
+      course.credits = value;
+    }
+
+
+    /* ============================================================
+       43. STUDENT PROFILE EDITING
+       ============================================================ */
+
+    function openProfileEditor() {
+      const dialog = $("#profileDialog");
+      const form = $("#profileForm");
+
+      if (!dialog || !form) return;
+
+      Object.entries(state.student).forEach(([key, value]) => {
+        if (form.elements[key]) {
+          form.elements[key].value = value;
+        }
+      });
+
+      dialog.showModal();
+    }
+
+    function saveProfileForm(event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+
+      state.student.name =
+        String(formData.get("name") || "").trim();
+
+      state.student.id =
+        String(formData.get("id") || "").trim();
+
+      state.student.program =
+        String(formData.get("program") || "").trim();
+
+      state.student.advisor =
+        String(formData.get("advisor") || "").trim();
+
+      const degreeCredits =
+        Number(formData.get("degreeCredits"));
+
+      state.student.degreeCredits =
+        Number.isFinite(degreeCredits) && degreeCredits > 0
+          ? degreeCredits
+          : 60;
+
+      $("#profileDialog")?.close();
+
+      render();
+
+      toast("Student profile updated.");
+    }
+
+
+    /* ============================================================
+       44. LOCAL STORAGE SAVE
+       ============================================================ */
+
+    function saveData() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(state)
+        );
+
+        toast("Changes saved locally on this device.");
+
+      } catch (error) {
+        console.error("Save failed:", error);
+
+        toast(
+          "Could not save data. Check browser storage settings."
+        );
+      }
+    }
+
+
+    /* ============================================================
+       45. LOCAL STORAGE LOAD AND MIGRATION
+       ============================================================ */
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) {
+          state = createInitialState();
+          return;
+        }
+
+        const saved = JSON.parse(raw);
+
+        if (
+          !saved ||
+          !saved.student ||
+          !Array.isArray(saved.courses)
+        ) {
+          state = createInitialState();
+          return;
+        }
+
+        state = {
+          ...createInitialState(),
+          ...saved,
+
+          student: {
+            ...INITIAL_STUDENT,
+            ...(saved.student || {})
+          },
+
+          courses: saved.courses,
+
+          terms: Array.isArray(saved.terms)
+            ? saved.terms
+            : structuredClone(createInitialState().terms),
+
+          hiddenCourseIds: Array.isArray(saved.hiddenCourseIds)
+            ? saved.hiddenCourseIds
+            : []
+        };
+
+        /*
+          Merge course records with the original course catalog.
+          This preserves newly added fields in future versions.
+        */
+
+        const savedCourses = new Map(
+          state.courses.map(course => [
+            Number(course.id),
+            course
+          ])
+        );
+
+        state.courses = INITIAL_COURSES.map(original => ({
+          ...structuredClone(original),
+          ...(savedCourses.get(original.id) || {})
+        }));
+
+        /*
+          Migrate the old planning model:
+          courses saved inside Current semester are converted
+          into IP status, then removed from the separate list.
+        */
+
+        if (!state.terms.length) {
+          state.terms = structuredClone(
+            createInitialState().terms
+          );
+        }
+
+        if (state.terms[0]) {
+          const oldCurrentCourses =
+            state.terms[0].courses || [];
+
+          oldCurrentCourses.forEach(id => {
+            const course = getCourse(id);
+
+            if (
+              course &&
+              !isPassed(course) &&
+              !isIP(course)
+            ) {
+              course.grade = "IP";
+
+              if (!Number(course.credits)) {
+                course.credits = 3;
+              }
+            }
+          });
+
+          state.terms[0].courses = [];
+          state.terms[0].name = "Current semester";
+        }
+
+        if (!state.terms[1]) {
+          state.terms.push({
+            id: 2,
+            name: "Next semester",
+            courses: []
+          });
+        }
+
+        /*
+          Remove invalid future plans:
+          - unknown courses
+          - hidden courses
+          - completed courses
+          - IP courses
+          - duplicate scheduled entries
+        */
+
+        const scheduled = new Set();
+
+        state.terms.forEach((term, index) => {
+          if (index === 0) {
+            term.courses = [];
+            return;
+          }
+
+          term.courses = (term.courses || []).filter(id => {
+            const course = getCourse(id);
+
+            if (!course) return false;
+            if (isHidden(course)) return false;
+            if (isPassed(course)) return false;
+            if (isIP(course)) return false;
+            if (scheduled.has(course.id)) return false;
+
+            scheduled.add(course.id);
+
+            return true;
+          });
+        });
+
+        state.hiddenCourseIds = [
+          ...new Set(
+            state.hiddenCourseIds
+              .map(Number)
+              .filter(id => {
+                const course = getCourse(id);
+
+                return (
+                  course &&
+                  !isPassed(course) &&
+                  !isIP(course) &&
+                  !isScheduled(course)
+                );
+              })
+          )
+        ];
+
+      } catch (error) {
+        console.error("Loading saved data failed:", error);
+
+        state = createInitialState();
+      }
+    }
+
+
+    /* ============================================================
+       46. RESET SAVED DATA
+       ============================================================ */
+
+    function resetSavedData() {
+      const confirmed = confirm(
+        "Delete all saved changes and restore the original academic audit data?"
+      );
+
+      if (!confirmed) return;
+
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+
+        state = createInitialState();
+
+        render();
+
+        toast("Saved data cleared. Original data restored.");
+
+      } catch (error) {
+        console.error("Reset failed:", error);
+
+        toast("Could not reset saved data.");
+      }
+    }
+
+
+    let treeIncludeOptional = true;
+    function plannedLabel(c) { let i = state.terms.findIndex(t => t.courses.includes(c.id)); return i === 0 ? 'Planned · Current' : `Planned · ${state.terms[i]?.name || 'Future term'}` }
+
+    function prereqGroupsFor(course) {
+      let raw = String(course.prereq || '').trim();
+      if (!raw) return []; return raw.split(/\s+OR\s+/i).map(group => [...group.matchAll(/([A-Z][A-Z0-9]*\s*\d+[A-Z0-9]*)/gi)].map(m => normalizeCode(m[1])).filter(code => state.courses.some(c => normalizeCode(c.code) === code)));
+    }
+    function prerequisiteDepth(course, seen = new Set()) {
+      if (seen.has(course.id)) return 99;
+      let next = new Set(seen); next.add(course.id); let groups = prereqGroupsFor(course).filter(g => g.length); if (!groups.length) return 0; let depths = groups.map(g => Math.min(...g.map(code => { let p = state.courses.find(c => normalizeCode(c.code) === code); return p ? 1 + prerequisiteDepth(p, next) : 99 }))); return Math.min(...depths, 99)
+    }
+    function prerequisiteTreeData() {
+      let visible = state.courses.filter(c => !isHidden(c) && (treeIncludeOptional || c.required)), parent = new Map();
+      for (const child of visible) { let candidates = [...new Set(prereqGroupsFor(child).flat().filter(code => code !== normalizeCode(child.code)))].map(code => visible.find(c => normalizeCode(c.code) === code)).filter(Boolean); candidates.sort((a, b) => Number(b.required) - Number(a.required) || prerequisiteDepth(a) - prerequisiteDepth(b) || normalizeCode(a.code).localeCompare(normalizeCode(b.code))); for (const candidate of candidates) { let cursor = candidate, cycle = false, seen = new Set([child.id]); while (cursor && parent.has(cursor.id)) { if (seen.has(cursor.id)) { cycle = true; break } seen.add(cursor.id); cursor = parent.get(cursor.id) } if (cursor && seen.has(cursor.id)) cycle = true; if (!cycle) { parent.set(child.id, candidate); break } } } let children = new Map(); visible.forEach(c => children.set(c.id, [])); parent.forEach((p, id) => children.get(p.id)?.push(visible.find(c => c.id === id))); children.forEach(list => list.sort((a, b) => Number(b.required) - Number(a.required) || prerequisiteDepth(a) - prerequisiteDepth(b) || normalizeCode(a.code).localeCompare(normalizeCode(b.code)))); return { roots: visible.filter(c => !parent.has(c.id)).sort((a, b) => Number(b.required) - Number(a.required) || normalizeCode(a.code).localeCompare(normalizeCode(b.code))), children, parent, visible }
+    }
+    function treeNodeHtml(course, data, path = new Set()) {
+      if (path.has(course.id)) return ''; let next = new Set(path); next.add(course.id);
+      let status = courseStatus(course), label = status === 'planned' ? plannedLabel(course) : ({ done: 'Completed', ip: 'In progress', failed: 'Failed', todo: 'Not started' }[status]);
+      let kids = data.children.get(course.id) || [];
+      return `<li>
+            ${kids.length ? "<details><summary><div  style=\"display: inline-block;\">" : "<div>"}
+            <div class=\"tree-node ${course.required ? 'tree-required' : 'tree-optional'}\">
+              <div>
+                <b>${escapeHTML(course.code)}</b> · ${escapeHTML(course.title)} 
+                <span class=\"badge ${course.required ? 'required' : 'optional'}\">${course.required ? 'Required' : 'Optional'}</span> 
+                <span class=\"badge ${status}\">${escapeHTML(label)}</span>
+              </div>
+              ${course.prereq ? `<small>Prerequisite: ${escapeHTML(course.prereq)}</small>` : ''}
+            </div>
+            ${kids.length ? "</summary>" : ""}
+            ${kids.length ? `<ul>${kids.map(c => treeNodeHtml(c, data, next)).join('')}</ul>` : ''}
+            ${kids.length ? "</details>" : ""}
+          </li>`;
+    }
+    function renderPrerequisiteTree() {
+      let data = prerequisiteTreeData(), el = $('#prerequisiteTree');
+      if (!el) return; $('#toggleOptionalTree').textContent = treeIncludeOptional ? 'Hide optional courses' : 'Show optional courses'; el.innerHTML = data.roots.length ? `<div class=\"tree-note\">Each course appears once in the hierarchy. Where the audit lists multiple alternative or combined prerequisites, the tree assigns one representative parent using required-course priority and the shortest prerequisite chain; the full prerequisite expression remains shown on the course node.</div><ul class=\"prereq-tree\">${data.roots.map(c => treeNodeHtml(c, data)).join('')}</ul>` : '<p class=\"muted\">No courses to display.</p>'
+    }
+
+    $('#toggleOptionalTree').onclick = () => { treeIncludeOptional = !treeIncludeOptional; renderPrerequisiteTree() };
+    /* ============================================================
+       47. EVENT DELEGATION: COURSE EDITS
+       ============================================================ */
+
+    document.addEventListener("change", event => {
+      const element = event.target;
+
+      if (element.dataset.id) {
+        const course = getCourse(element.dataset.id);
+
+        if (!course) return;
+
+        if (element.dataset.field === "grade") {
+          updateCourseGrade(course, element.value);
+
+          render();
+
+          return;
+        }
+
+        if (element.dataset.field === "credits") {
+          updateCourseCredits(course, element.value);
+
+          render();
+
+          return;
+        }
+      }
+
+      /*
+        Add course to a future semester through
+        the semester dropdown.
+      */
+
+      if (element.dataset.addCourse && element.value) {
+        const termId = Number(element.dataset.addCourse);
+
+        addToFutureSemester(
+          termId,
+          Number(element.value)
+        );
+      }
+    });
+
+
+    /* ============================================================
+       48. EVENT DELEGATION: COURSE ACTIONS
+       ============================================================ */
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest("button");
+
+      if (!button) return;
+
+      // Hide course
+
+      if (button.dataset.hideCourse) {
+        hideCourse(button.dataset.hideCourse);
+        return;
+      }
+
+      // Restore course
+
+      if (button.dataset.unhideCourse) {
+        restoreCourse(button.dataset.unhideCourse);
+        return;
+      }
+
+      // Quick add course to Current semester or Next semester
+
+      if (button.dataset.quickAdd) {
+        const target = Number(button.dataset.quickAdd);
+
+        const courseId = Number(button.dataset.course);
+
+        if (target === 1) {
+          addToCurrentSemester(courseId);
+        }
+
+        if (target === 2) {
+          const followingTerm = state.terms[1];
+
+          if (!followingTerm) {
+            toast("Next semester does not exist.");
+            return;
+          }
+
+          addToFutureSemester(
+            followingTerm.id,
+            courseId
+          );
+        }
+
+        return;
+      }
+
+      // Remove course from future term
+
+      if (button.dataset.unplan) {
+        removeFromFutureSemester(
+          button.dataset.unplan,
+          button.dataset.course
+        );
+
+        return;
+      }
+
+      // Remove future semester
+
+      if (button.dataset.removeTerm) {
+        removeSemester(button.dataset.removeTerm);
+      }
+    });
+
+
+    /* ============================================================
+       49. PROFILE FORM EVENTS
+       ============================================================ */
+
+    const profileButton = $("#editProfile");
+
+    if (profileButton) {
+      profileButton.addEventListener(
+        "click",
+        openProfileEditor
+      );
+    }
+
+    const profileForm = $("#profileForm");
+
+    if (profileForm) {
+      profileForm.addEventListener(
+        "submit",
+        saveProfileForm
+      );
+    }
+
+
+    /* ============================================================
+       50. SEARCH EVENTS
+       ============================================================ */
+
+    const searchInput = $("#search");
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        renderRequirements();
+      });
+    }
+
+
+    /* ============================================================
+       51. SAVE BUTTON
+       ============================================================ */
+
+    const saveButton = $("#saveBtn");
+
+    if (saveButton) {
+      saveButton.addEventListener(
+        "click",
+        saveData
+      );
+    }
+
+
+    /* ============================================================
+       52. CLEAR SAVED DATA BUTTON
+       ============================================================ */
+
+    const clearButton = $("#clearBtn");
+
+    if (clearButton) {
+      clearButton.addEventListener(
+        "click",
+        resetSavedData
+      );
+    }
+
+
+    /* =========================================
+       BACKUP BUTTON EVENTS
+    ========================================= */
+
+    document
+      .getElementById("exportBackupBtn")
+      .addEventListener("click", exportBackup);
+
+
+    const backupSaveFileInput =
+      document.getElementById("backupSaveFileInput");
+
+
+    document
+      .getElementById("importBackupBtn")
+      .addEventListener("click", () => {
+        backupSaveFileInput.click();
+      });
+
+
+    backupSaveFileInput.addEventListener("change", async event => {
+      const file = event.target.files[0];
+
+      if (file) {
+        await importBackup(file);
+      }
+
+      /* Allow selecting the same file again */
+      event.target.value = "";
+    });
+
+
+    /* ============================================================
+       53. PRINT BUTTON
+       ============================================================ */
+
+    // const printButton = $("#printBtn");
+
+    // if (printButton) {
+    //   printButton.addEventListener(
+    //     "click",
+    //     () => window.print()
+    //   );
+    // }
+
+    // $('#printBtn').onclick=()=>window.print();
+
+    /* ============================================================
+       54. ADD SEMESTER BUTTON
+       ============================================================ */
+
+    const addTermButton = $("#addTerm");
+
+    if (addTermButton) {
+      addTermButton.addEventListener(
+        "click",
+        addSemester
+      );
+    }
+
+
+    /* ============================================================
+       55. DATA VALIDATION
+       ============================================================ */
+
+    function validateState() {
+      const errors = [];
+
+      const ids = new Set();
+
+      state.courses.forEach(course => {
+        if (ids.has(course.id)) {
+          errors.push(
+            `Duplicate course ID: ${course.id}`
+          );
+        }
+
+        ids.add(course.id);
+
+        if (!course.code) {
+          errors.push(
+            `Course ${course.id} has no course code.`
+          );
+        }
+
+        if (Number(course.credits) < 0) {
+          errors.push(
+            `Course ${course.code} has negative credits.`
+          );
+        }
+      });
+
+      return errors;
+    }
+
+
+
+    /* =========================================
+       MCBS BACKUP SYSTEM
+       Compressed text backup / restore
+    ========================================= */
+
+    const BACKUP_HEADER =
+      "MCBS-ACADEMIC-PLAN-BACKUP\n" +
+      "VERSION=1\n" +
+      "COMPRESSION=GZIP-BASE64\n\n";
+
+
+    /* Convert bytes to Base64 */
+    function bytesToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const chunk = bytes.subarray(
+          i,
+          Math.min(i + chunkSize, bytes.length)
+        );
+
+        binary += String.fromCharCode(...chunk);
+      }
+
+      return btoa(binary);
+    }
+
+
+    /* Convert Base64 to bytes */
+    function base64ToBytes(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      return bytes;
+    }
+
+
+    /* Compress data using GZIP */
+    async function compressBackup(data) {
+      if (!("CompressionStream" in window)) {
+        throw new Error(
+          "Your browser does not support GZIP compression."
+        );
+      }
+
+      const stream = new Blob([data])
+        .stream()
+        .pipeThrough(new CompressionStream("gzip"));
+
+      return new Uint8Array(
+        await new Response(stream).arrayBuffer()
+      );
+    }
+
+
+    /* Decompress GZIP data */
+    async function decompressBackup(bytes) {
+      if (!("DecompressionStream" in window)) {
+        throw new Error(
+          "Your browser does not support GZIP decompression."
+        );
+      }
+
+      const stream = new Blob([bytes])
+        .stream()
+        .pipeThrough(new DecompressionStream("gzip"));
+
+      return await new Response(stream).text();
+    }
+
+
+    /* =========================================
+       EXPORT BACKUP
+    ========================================= */
+
+    // async function exportBackup() {
+    //   const button = document.getElementById("exportBackupBtn");
+
+    //   try {
+    //     button.disabled = true;
+    //     button.textContent = "Preparing...";
+
+    //     /*
+    //      * Export the current live state,
+    //      * including unsaved changes.
+    //      */
+    //     const backupData = {
+    //       format: "MCBS_ACADEMIC_BACKUP",
+    //       version: 1,
+    //       exportedAt: new Date().toISOString(),
+    //       data: state
+    //     };
+
+    //     const json = JSON.stringify(backupData);
+
+    //     const compressed = await compressBackup(json);
+
+    //     const encoded = bytesToBase64(compressed);
+
+    //     const fileContent = BACKUP_HEADER + encoded;
+
+    //     const blob = new Blob(
+    //       [fileContent],
+    //       { type: "text/plain;charset=utf-8" }
+    //     );
+
+    //     const url = URL.createObjectURL(blob);
+
+    //     const link = document.createElement("a");
+
+    //     const date = new Date()
+    //       .toISOString()
+    //       .slice(0, 10);
+
+    //     link.href = url;
+    //     link.download = `MCBS_Backup_${date}.txt`;
+
+    //     document.body.appendChild(link);
+    //     link.click();
+    //     link.remove();
+
+    //     setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    //     toast("Backup exported successfully.");
+
+    //   } catch (error) {
+    //     console.error("Backup export error:", error);
+
+    //     alert(
+    //       "Could not export backup.\n" +
+    //       error.message
+    //     );
+
+    //   } finally {
+    //     button.disabled = false;
+    //     button.innerHTML = "<span>↓</span> Export backup";
+    //   }
+    // }
+
+
+    /* =========================================
+       IMPORT BACKUP
+    ========================================= */
+
+    // async function importBackup(file) {
+    //   try {
+    //     if (!file) return;
+
+    //     if (file.size > 10 * 1024 * 1024) {
+    //       throw new Error("Backup file is too large.");
+    //     }
+
+    //     const content = await file.text();
+
+    //     if (!content.startsWith(BACKUP_HEADER)) {
+    //       throw new Error(
+    //         "This is not a valid MCBS backup file."
+    //       );
+    //     }
+
+    //     const encoded = content
+    //       .slice(BACKUP_HEADER.length)
+    //       .replace(/\s/g, "");
+
+    //     if (!encoded) {
+    //       throw new Error("Backup file is empty.");
+    //     }
+
+    //     const compressed = base64ToBytes(encoded);
+
+    //     const json = await decompressBackup(compressed);
+
+    //     const backup = JSON.parse(json);
+
+    //     /* Validate backup format */
+    //     if (
+    //       backup.format !== "MCBS_ACADEMIC_BACKUP" ||
+    //       backup.version !== 1
+    //     ) {
+    //       throw new Error(
+    //         "Unsupported backup version."
+    //       );
+    //     }
+
+    //     const imported = backup.data;
+
+    //     /* Validate the planner data */
+    //     if (
+    //       !imported ||
+    //       !imported.student ||
+    //       !Array.isArray(imported.courses) ||
+    //       !Array.isArray(imported.terms)
+    //     ) {
+    //       throw new Error(
+    //         "The backup does not contain valid academic data."
+    //       );
+    //     }
+
+    //     if (
+    //       imported.courses.some(
+    //         course =>
+    //           !course ||
+    //           typeof course !== "object" ||
+    //           course.id === undefined
+    //       )
+    //     ) {
+    //       throw new Error("Invalid course data.");
+    //     }
+
+    //     /* Confirm before replacing current data */
+    //     const confirmed = confirm(
+    //       "Import this backup?\n\n" +
+    //       "Your current planner data will be replaced " +
+    //       "with the data from this file."
+    //     );
+
+    //     if (!confirmed) return;
+
+    //     /* Restore the imported state */
+    //     state = {
+    //       student: {
+    //         ...state.student,
+    //         ...imported.student
+    //       },
+
+    //       courses: imported.courses.map(course => ({
+    //         ...course,
+    //         grade: String(course.grade || "").toUpperCase(),
+    //         credits: Math.max(0, Number(course.credits) || 0)
+    //       })),
+
+    //       terms: imported.terms.length
+    //         ? imported.terms.map((term, index) => ({
+    //           ...term,
+    //           id: term.id ?? (Date.now() + index),
+    //           name: String(term.name || `Semester ${index + 1}`),
+    //           courses: Array.isArray(term.courses)
+    //             ? term.courses.map(Number)
+    //             : []
+    //         }))
+    //         : structuredClone(defaultTerms),
+
+    //       hiddenCourseIds: Array.isArray(
+    //         imported.hiddenCourseIds
+    //       )
+    //         ? imported.hiddenCourseIds.map(Number)
+    //         : []
+    //     };
+
+    //     /* Save restored data using the existing storage key */
+    //     localStorage.setItem(
+    //       KEY,
+    //       JSON.stringify(state)
+    //     );
+
+    //     /* Refresh the entire dashboard */
+    //     render();
+
+    //     toast("Backup imported successfully.");
+
+    //   } catch (error) {
+    //     console.error("Backup import error:", error);
+
+    //     alert(
+    //       "Could not import backup.\n\n" +
+    //       error.message
+    //     );
+    //   }
+    // }
+
+
+    /* =========================================
+       BACKUP BUTTON EVENTS
+    ========================================= */
+
+
+
+    /* =========================================
+       MCBS BACKUP SYSTEM
+       Compressed text backup / restore
+    ========================================= */
+
+    // const BACKUP_HEADER =
+    //     "MCBS-ACADEMIC-BACKUP\n" +
+    //     "VERSION=1\n" +
+    //     "COMPRESSION=GZIP-BASE64\n\n";
+
+
+    /* Convert bytes to Base64 */
+    function bytesToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const chunk = bytes.subarray(
+          i,
+          Math.min(i + chunkSize, bytes.length)
+        );
+
+        binary += String.fromCharCode(...chunk);
+      }
+
+      return btoa(binary);
+    }
+
+
+    /* Convert Base64 to bytes */
+    function base64ToBytes(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      return bytes;
+    }
+
+
+    /* Compress data using GZIP */
+    async function compressBackup(data) {
+      if (!("CompressionStream" in window)) {
+        throw new Error(
+          "Your browser does not support GZIP compression."
+        );
+      }
+
+      const stream = new Blob([data])
+        .stream()
+        .pipeThrough(new CompressionStream("gzip"));
+
+      return new Uint8Array(
+        await new Response(stream).arrayBuffer()
+      );
+    }
+
+
+    /* Decompress GZIP data */
+    async function decompressBackup(bytes) {
+      if (!("DecompressionStream" in window)) {
+        throw new Error(
+          "Your browser does not support GZIP decompression."
+        );
+      }
+
+      const stream = new Blob([bytes])
+        .stream()
+        .pipeThrough(new DecompressionStream("gzip"));
+
+      return await new Response(stream).text();
+    }
+
+
+    /* =========================================
+       EXPORT BACKUP
+    ========================================= */
+
+    async function exportBackup() {
+      const button = document.getElementById("exportBackupBtn");
+
+      try {
+        button.disabled = true;
+        button.textContent = "Preparing...";
+
+        /*
+         * Export the current live state,
+         * including unsaved changes.
+         */
+        const backupData = {
+          format: "MCBS_ACADEMIC_PLAN_BACKUP",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+
+        const json = JSON.stringify(backupData);
+
+        const compressed = await compressBackup(json);
+
+        const encoded = bytesToBase64(compressed);
+
+        const fileContent = BACKUP_HEADER + encoded;
+
+        const blob = new Blob(
+          [fileContent],
+          { type: "text/plain;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        const date = new Date()
+          .toISOString()
+          .slice(0, 10);
+
+        link.href = url;
+        link.download = `MCBS_plan_Backup_${date}.txt`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        toast("Backup exported successfully.");
+
+      } catch (error) {
+        console.error("Backup export error:", error);
+
+        alert(
+          "Could not export backup.\n" +
+          error.message
+        );
+
+      } finally {
+        button.disabled = false;
+        button.innerHTML = "<span>↓</span> Export backup";
+      }
+    }
+
+
+    /* =========================================
+       IMPORT BACKUP
+    ========================================= */
+
+    async function importBackup(file) {
+      try {
+        if (!file) return;
+
+        if (file.size > 10 * 1024 * 1024) {
+          throw new Error("Backup file is too large.");
+        }
+
+        const content = await file.text();
+
+        if (!content.startsWith(BACKUP_HEADER)) {
+          throw new Error(
+            "This is not a valid MCBS backup file."
+          );
+        }
+
+        const encoded = content
+          .slice(BACKUP_HEADER.length)
+          .replace(/\s/g, "");
+
+        if (!encoded) {
+          throw new Error("Backup file is empty.");
+        }
+
+        const compressed = base64ToBytes(encoded);
+
+        const json = await decompressBackup(compressed);
+
+        const backup = JSON.parse(json);
+
+        /* Validate backup format */
+        if (
+          backup.format !== "MCBS_ACADEMIC_PLAN_BACKUP" ||
+          backup.version !== 1
+        ) {
+          throw new Error(
+            "Unsupported backup version."
+          );
+        }
+
+        const imported = backup.data;
+
+        /* Validate the planner data */
+        if (
+          !imported ||
+          !imported.student ||
+          !Array.isArray(imported.courses) ||
+          !Array.isArray(imported.terms)
+        ) {
+          throw new Error(
+            "The backup does not contain valid academic data."
+          );
+        }
+
+        if (
+          imported.courses.some(
+            course =>
+              !course ||
+              typeof course !== "object" ||
+              course.id === undefined
+          )
+        ) {
+          throw new Error("Invalid course data.");
+        }
+
+        /* Confirm before replacing current data */
+        const confirmed = confirm(
+          "Import this backup?\n\n" +
+          "Your current planner data will be replaced " +
+          "with the data from this file."
+        );
+
+        if (!confirmed) return;
+
+        /* Restore the imported state */
+        state = {
+          student: {
+            ...state.student,
+            ...imported.student
+          },
+
+          courses: imported.courses.map(course => ({
+            ...course,
+            grade: String(course.grade || "").toUpperCase(),
+            credits: Math.max(0, Number(course.credits) || 0)
+          })),
+
+          terms: imported.terms.length
+            ? imported.terms.map((term, index) => ({
+              ...term,
+              id: term.id ?? (Date.now() + index),
+              name: String(term.name || `Semester ${index + 1}`),
+              courses: Array.isArray(term.courses)
+                ? term.courses.map(Number)
+                : []
+            }))
+            : structuredClone(defaultTerms),
+
+          hiddenCourseIds: Array.isArray(
+            imported.hiddenCourseIds
+          )
+            ? imported.hiddenCourseIds.map(Number)
+            : []
+        };
+        let KEY = "mcbs-academic-dashboard-v2";
+        /* Save restored data using the existing storage key */
+        localStorage.setItem(
+          KEY,
+          JSON.stringify(state)
+        );
+
+        /* Refresh the entire dashboard */
+        render();
+
+        toast("Backup imported successfully.");
+
+      } catch (error) {
+        console.error("Backup import error:", error);
+
+        alert(
+          "Could not import backup.\n\n" +
+          error.message
+        );
+      }
+    }
+
+
+
+
+    /* ============================================================
+       56. INITIALIZATION
+       ============================================================ */
+
+    function initializeDashboard() {
+      loadData();
+
+      const errors = validateState();
+
+      if (errors.length) {
+        console.warn(
+          "Academic data validation warnings:",
+          errors
+        );
+      }
+
+      render();
+
+      /*
+      * Public read-only access for print.js.
+      * Returns a safe copy of the current planner state.
+      */
+      window.MCBS_PLANNER_GET_STATE = function () {
+        return JSON.parse(JSON.stringify(state));
+      };
+
+
+    }
+
+    initializeDashboard();
+
+
+  </script>
+  <script>
+
+    /*
+     * MCBS Academic Planner
+     * Independent black-and-white print report
+     */
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "mcbs-academic-dashboard-v2";
+      const PRINT_BUTTON_ID = "printBtn";
+
+      const CATEGORY_TARGETS = {
+        "Foundation": 0,
+        "Communication Skills": 6,
+        "Mathematics Requirements": 11,
+        "Social Sciences": 9,
+        "Electives": 9,
+        "Related Area Requirements": 4,
+        "Core Requirements": 21
+      };
+
+      const GRADE_SCALE = [
+        ["A", 90, 100, 4.0],
+        ["A-", 87, 89, 3.7],
+        ["B+", 83, 86, 3.3],
+        ["B", 80, 82, 3.0],
+        ["B-", 77, 79, 2.7],
+        ["C+", 73, 76, 2.3],
+        ["C", 70, 72, 2.0],
+        ["C-", 67, 69, 1.7],
+        ["D+", 63, 66, 1.3],
+        ["D", 60, 62, 1.0],
+        ["D-", 57, 59, 0.7],
+        ["F", 0, 56, 0.0]
+      ];
+
+      const GRADE_POINTS = Object.fromEntries(
+        GRADE_SCALE.map(item => [item[0], item[3]])
+      );
+
+      const $ = (selector, root = document) =>
+        root.querySelector(selector);
+
+      const $$ = (selector, root = document) =>
+        Array.from(root.querySelectorAll(selector));
+
+      const escapeHTML = value =>
+        String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[char]);
+
+      const number = value => {
+        const result = Number(value);
+        return Number.isFinite(result) ? result : 0;
+      };
+
+      const normalizeCode = value =>
+        String(value || "")
+          .toUpperCase()
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const isLetterGrade = course =>
+        Object.prototype.hasOwnProperty.call(
+          GRADE_POINTS,
+          String(course.grade || "").toUpperCase()
+        );
+
+      const isPassed = course => {
+        const grade = String(course.grade || "").toUpperCase();
+
+        return (
+          grade === "TR" ||
+          grade === "EX" ||
+          (isLetterGrade(course) && grade !== "F")
+        );
+      };
+
+      const isInProgress = course =>
+        String(course.grade || "").toUpperCase() === "IP";
+
+      const isFailed = course =>
+        String(course.grade || "").toUpperCase() === "F";
+
+      const levelFor = credits => {
+        if (credits >= 90) return "Senior";
+        if (credits >= 60) return "Junior";
+        if (credits >= 30) return "Sophomore";
+        return "Freshman";
+      };
+
+      const levelRange = {
+        Freshman: "0–29 credits",
+        Sophomore: "30–59 credits",
+        Junior: "60–89 credits",
+        Senior: "90–120 credits"
+      };
+
+      function readSavedData() {
+        /*
+         * First choice: get the live application state.
+         * This includes unsaved changes currently displayed
+         * in the academic planner.
+         */
+        try {
+          if (
+            typeof window.MCBS_PLANNER_GET_STATE === "function"
+          ) {
+            const liveData = window.MCBS_PLANNER_GET_STATE();
+
+            if (
+              liveData &&
+              liveData.student &&
+              Array.isArray(liveData.courses) &&
+              liveData.courses.length > 0
+            ) {
+              return liveData;
+            }
+          }
+        } catch (error) {
+          console.warn(
+            "MCBS Print: Could not read live planner data.",
+            error
+          );
+        }
+
+        /*
+         * Second choice: read the last saved copy.
+         */
+        try {
+          const raw = localStorage.getItem(
+            "mcbs-academic-dashboard-v2"
+          );
+
+          if (!raw) return null;
+
+          const savedData = JSON.parse(raw);
+
+          if (
+            savedData &&
+            savedData.student &&
+            Array.isArray(savedData.courses) &&
+            savedData.courses.length > 0
+          ) {
+            return savedData;
+          }
+        } catch (error) {
+          console.warn(
+            "MCBS Print: Could not read saved planner data.",
+            error
+          );
+        }
+
+        return null;
+      }
+
+      /*
+       * Read the current visible dashboard as well.
+       * This allows the report to reflect edits currently rendered
+       * on the page, even if the user has not saved them yet.
+       */
+
+      function readDashboardData(savedData) {
+        const data = savedData
+          ? JSON.parse(JSON.stringify(savedData))
+          : {
+            student: {},
+            courses: [],
+            terms: [],
+            hiddenCourseIds: []
+          };
+
+        data.student = data.student || {};
+        data.courses = Array.isArray(data.courses)
+          ? data.courses
+          : [];
+
+        data.terms = Array.isArray(data.terms)
+          ? data.terms
+          : [];
+
+        data.hiddenCourseIds = Array.isArray(data.hiddenCourseIds)
+          ? data.hiddenCourseIds
+          : [];
+
+        const studentName = $("#studentName")?.textContent?.trim();
+
+        if (studentName) {
+          data.student.name = studentName;
+        }
+
+        const studentMeta = $("#studentMeta")?.textContent?.trim();
+
+        if (studentMeta) {
+          const idMatch = studentMeta.match(/\bID\s+(.+?)\s+·/);
+          const advisorMatch = studentMeta.match(/Advisor:\s*(.+)$/);
+          const programMatch = studentMeta.match(
+            /^ID\s+.+?\s+·\s*(.+?)\s+·\s*Advisor:/
+          );
+
+          if (idMatch) data.student.id = idMatch[1].trim();
+          if (advisorMatch) data.student.advisor = advisorMatch[1].trim();
+          if (programMatch) data.student.program = programMatch[1].trim();
+        }
+
+        /*
+         * Merge currently displayed course grades and credit values
+         * with the saved course records.
+         */
+
+        const courseMap = new Map(
+          data.courses.map(course => [
+            Number(course.id),
+            { ...course }
+          ])
+        );
+
+        const displayedCategories = $$("#requirements .group");
+
+        displayedCategories.forEach(group => {
+          const category =
+            $("h3 span:first-child", group)?.textContent?.trim() || "";
+
+          $$("tbody tr", group).forEach(row => {
+            const gradeInput = $("select[data-field='grade']", row);
+            const creditInput = $("input[data-field='credits']", row);
+
+            if (!gradeInput) return;
+
+            const id = Number(gradeInput.dataset.id);
+            if (!id) return;
+
+            const existing = courseMap.get(id);
+            if (!existing) return;
+
+            const grade = String(gradeInput.value || "").toUpperCase();
+
+            existing.grade = grade;
+
+            if (creditInput) {
+              existing.credits = Math.max(
+                0,
+                number(creditInput.value)
+              );
+            }
+
+            if (category) existing.category = category;
+
+            courseMap.set(id, existing);
+          });
+        });
+
+        data.courses = Array.from(courseMap.values());
+
+        /*
+         * Read the current planner terms from the displayed planner.
+         * Match course chips to their actual course records by code.
+         */
+
+        const plannerTerms = $$("#planner .term");
+        const currentTerm = plannerTerms.find(term =>
+          term.classList.contains("current-term")
+        );
+
+        const futureTerms = plannerTerms.filter(term =>
+          !term.classList.contains("current-term")
+        );
+
+        const courseByCode = new Map(
+          data.courses.map(course => [
+            normalizeCode(course.code),
+            course
+          ])
+        );
+
+        if (plannerTerms.length) {
+          const originalTerms = data.terms;
+          const firstTerm = originalTerms[0] || {
+            id: 1,
+            name: "Current semester",
+            courses: []
+          };
+
+          const rebuiltTerms = [{
+            ...firstTerm,
+            courses: []
+          }];
+
+          futureTerms.forEach((element, index) => {
+            const title =
+              $(" .term-head strong", element)?.textContent?.trim() ||
+              `Semester ${index + 2}`;
+
+            const oldTerm = originalTerms[index + 1] || {};
+
+            const courseIds = [];
+
+            $$(".term-courses .chip", element).forEach(chip => {
+              const text = chip.textContent.trim();
+              const code = text.split("·")[0].trim();
+              const course = courseByCode.get(normalizeCode(code));
+
+              if (course) courseIds.push(course.id);
+            });
+
+            rebuiltTerms.push({
+              ...oldTerm,
+              id: oldTerm.id ?? index + 2,
+              name: title,
+              courses: courseIds
+            });
+          });
+
+          data.terms = rebuiltTerms;
+        }
+
+        /*
+         * Recover hidden courses from the displayed hidden-courses area
+         * if the saved hidden-course list is unavailable.
+         */
+
+        const hiddenSection = $(".hidden-courses");
+
+        if (
+          hiddenSection &&
+          data.hiddenCourseIds.length === 0
+        ) {
+          const hiddenNames = $$(".hidden-course", hiddenSection)
+            .map(element => element.textContent.trim());
+
+          data.courses.forEach(course => {
+            const found = hiddenNames.some(item =>
+              item.includes(course.code)
+            );
+
+            if (found) {
+              data.hiddenCourseIds.push(course.id);
+            }
+          });
+        }
+
+        return data;
+      }
+
+      function getCourseCredit(course, plannedIds) {
+        const explicitCredits = number(course.credits);
+
+        if (explicitCredits > 0) {
+          return explicitCredits;
+        }
+
+        if (
+          isInProgress(course) ||
+          isLetterGrade(course) ||
+          course.grade === "TR" ||
+          plannedIds.has(course.id)
+        ) {
+          return 3;
+        }
+
+        return 0;
+      }
+
+      function getPlannerInfo(data) {
+        const terms = Array.isArray(data.terms)
+          ? data.terms
+          : [];
+
+        const plannedIds = new Set(
+          terms.flatMap(term =>
+            Array.isArray(term.courses) ? term.courses : []
+          )
+        );
+
+        const currentCourses = data.courses.filter(isInProgress);
+
+        const futureTerms = terms.slice(1).map(term => {
+          const courses = (term.courses || [])
+            .map(id => data.courses.find(course =>
+              Number(course.id) === Number(id)
+            ))
+            .filter(Boolean);
+
+          return {
+            name: term.name || "Planned semester",
+            courses
+          };
+        });
+
+        return {
+          plannedIds,
+          currentCourses,
+          futureTerms
+        };
+      }
+
+      function calculateTotals(data) {
+        const planner = getPlannerInfo(data);
+        const plannedIds = planner.plannedIds;
+
+        const completedCredits = data.courses.reduce(
+          (total, course) =>
+            total + (isPassed(course)
+              ? number(course.credits)
+              : 0),
+          0
+        );
+
+        const inProgressCredits = planner.currentCourses.reduce(
+          (total, course) =>
+            total + getCourseCredit(course, plannedIds),
+          0
+        );
+
+        const degreeCredits = number(
+          data.student.degreeCredits
+        ) || 60;
+
+        const remainingCredits = Math.max(
+          0,
+          degreeCredits - completedCredits
+        );
+
+        const projectedCredits =
+          completedCredits + inProgressCredits;
+
+        const gpaCourses = data.courses.filter(course =>
+          isLetterGrade(course) &&
+          number(course.credits) > 0
+        );
+
+        const gpaHours = gpaCourses.reduce(
+          (total, course) =>
+            total + number(course.credits),
+          0
+        );
+
+        const qualityPoints = gpaCourses.reduce(
+          (total, course) =>
+            total +
+            number(course.credits) *
+            GRADE_POINTS[String(course.grade).toUpperCase()],
+          0
+        );
+
+        const gpa = gpaHours > 0
+          ? qualityPoints / gpaHours
+          : null;
+
+        return {
+          completedCredits,
+          inProgressCredits,
+          degreeCredits,
+          remainingCredits,
+          projectedCredits,
+          completionPercentage: degreeCredits
+            ? Math.min(100, completedCredits / degreeCredits * 100)
+            : 0,
+          currentLevel: levelFor(completedCredits),
+          projectedLevel: levelFor(projectedCredits),
+          gpa,
+          gpaHours,
+          qualityPoints
+        };
+      }
+
+      function getCourseStatus(course, data) {
+        if (isPassed(course)) return "Completed";
+        if (isInProgress(course)) return "In progress";
+        if (isFailed(course)) return "Failed";
+
+        const terms = data.terms || [];
+
+        const termIndex = terms.findIndex(term =>
+          (term.courses || []).some(id =>
+            Number(id) === Number(course.id)
+          )
+        );
+
+        if (termIndex === 0) return "Planned · Current";
+
+        if (termIndex > 0) {
+          return `Planned · ${terms[termIndex].name || "Future term"}`;
+        }
+
+        return "Not started";
+      }
+
+      function getCategorySummary(category, data, plannedIds) {
+        const courses = data.courses.filter(course =>
+          course.category === category
+        );
+
+        const target = CATEGORY_TARGETS[category] ?? 0;
+
+        const earned = courses.reduce(
+          (total, course) =>
+            total + (isPassed(course) ? number(course.credits) : 0),
+          0
+        );
+
+        const inProgress = courses
+          .filter(isInProgress)
+          .reduce(
+            (total, course) =>
+              total + getCourseCredit(course, plannedIds),
+            0
+          );
+
+        const planned = courses
+          .filter(course => plannedIds.has(course.id) && !isInProgress(course))
+          .reduce(
+            (total, course) =>
+              total + getCourseCredit(course, plannedIds),
+            0
+          );
+
+        return {
+          target,
+          earned,
+          inProgress,
+          planned,
+          remaining: Math.max(
+            0,
+            target - earned - inProgress
+          )
+        };
+      }
+
+      function buildCategoryTable(data, planner) {
+        const categories = [
+          ...new Set(data.courses.map(course => course.category))
+        ];
+
+        return categories.map(category => {
+          const courses = data.courses.filter(course =>
+            course.category === category
+          );
+
+          const summary = getCategorySummary(
+            category,
+            data,
+            planner.plannedIds
+          );
+
+          const rows = courses.map(course => {
+            const grade = String(course.grade || "—").toUpperCase();
+            const credits = getCourseCredit(
+              course,
+              planner.plannedIds
+            );
+
+            return `
+          <tr>
+            <td>
+              <strong>${escapeHTML(course.code)}</strong>
+              <div>${escapeHTML(course.title)}</div>
+            </td>
+            <td>${course.required ? "Required" : "Optional"}</td>
+            <td>${escapeHTML(getCourseStatus(course, data))}</td>
+            <td>${escapeHTML(grade || "—")}</td>
+            <td class="number-cell">${(isPassed(course)) ? credits : "—"}</td>
+            <td>${escapeHTML(course.prereq || "—")}</td>
+          </tr>
+        `;
+          }).join("");
+
+          return `
+        <section class="category-section">
+          <h3>${escapeHTML(category)}</h3>
+
+          <div class="category-summary">
+            Target: ${summary.target} cr
+            &nbsp; | &nbsp;
+            Earned: ${summary.earned} cr
+            &nbsp; | &nbsp;
+            In progress: ${summary.inProgress} cr
+            &nbsp; | &nbsp;
+            Remaining: ${summary.remaining} cr
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Grade</th>
+                <th>Credits</th>
+                <th>Prerequisites</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </section>
+      `;
+        }).join("");
+      }
+
+      function buildSemesterSection(data, planner) {
+        const currentRows = planner.currentCourses.map(course => `
+      <tr>
+        <td>${escapeHTML(course.code)}</td>
+        <td>${escapeHTML(course.title)}</td>
+        <td>${course.required ? "Required" : "Optional"}</td>
+        <td>IP</td>
+        <td class="number-cell">
+          ${getCourseCredit(course, planner.plannedIds)}
+        </td>
+      </tr>
+    `).join("");
+
+        const currentCredits = planner.currentCourses.reduce(
+          (total, course) =>
+            total + getCourseCredit(course, planner.plannedIds),
+          0
+        );
+
+        const futureHTML = planner.futureTerms.map(term => {
+          const credits = term.courses.reduce(
+            (total, course) =>
+              total + getCourseCredit(course, planner.plannedIds),
+            0
+          );
+
+          const rows = term.courses.map(course => `
+        <tr>
+          <td>${escapeHTML(course.code)}</td>
+          <td>${escapeHTML(course.title)}</td>
+          <td>${course.required ? "Required" : "Optional"}</td>
+          <td class="number-cell">
+            ${getCourseCredit(course, planner.plannedIds)}
+          </td>
+          <td>${escapeHTML(course.prereq || "—")}</td>
+        </tr>
+      `).join("");
+
+          return `
+        <div class="semester-block">
+          <h3>${escapeHTML(term.name)}</h3>
+          <p class="semester-total">
+            ${term.courses.length} courses · ${credits} planned credits
+          </p>
+
+          ${term.courses.length
+              ? `
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Course code</th>
+                      <th>Course title</th>
+                      <th>Type</th>
+                      <th>Credits</th>
+                      <th>Prerequisites</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              `
+              : `<p class="empty-state">No courses selected for this semester.</p>`
+            }
+        </div>
+      `;
+        }).join("");
+
+        return `
+      <section class="report-section">
+        <h2>Semester planning</h2>
+
+        <div class="semester-block">
+          <h3>Current semester · In Progress</h3>
+          <p class="semester-total">
+            ${planner.currentCourses.length} courses ·
+            ${currentCredits} credits
+          </p>
+
+          ${planner.currentCourses.length
+            ? `
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Course code</th>
+                      <th>Course title</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Credits</th>
+                    </tr>
+                  </thead>
+                  <tbody>${currentRows}</tbody>
+                </table>
+              `
+            : `<p class="empty-state">No courses are currently marked IP.</p>`
+          }
+        </div>
+
+        ${futureHTML || `
+          <p class="empty-state">
+            No future semesters have been added to the planner.
+          </p>
+        `}
+      </section>
+    `;
+      }
+
+      function buildHiddenCourses(data) {
+        const hiddenIds = new Set(
+          (data.hiddenCourseIds || []).map(Number)
+        );
+
+        const hiddenCourses = data.courses.filter(course =>
+          hiddenIds.has(Number(course.id))
+        );
+
+        if (!hiddenCourses.length) return "";
+
+        const rows = hiddenCourses.map(course => `
+      <tr>
+        <td>${escapeHTML(course.code)}</td>
+        <td>${escapeHTML(course.title)}</td>
+        <td>${escapeHTML(course.category)}</td>
+        <td>${course.required ? "Required" : "Optional"}</td>
+        <td>${escapeHTML(course.grade || "Not started")}</td>
+      </tr>
+    `).join("");
+
+        return `
+      <section class="report-section">
+        <h2>Hidden courses</h2>
+        <p class="section-description">
+          These courses are hidden from the planner's normal selection lists.
+          They remain part of the stored academic data.
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Course code</th>
+              <th>Course title</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Grade / status</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </section>
+    `;
+      }
+
+      function buildRecommendations(data, totals, planner) {
+        const notes = [];
+
+        notes.push(
+          `${totals.remainingCredits} credits remain toward the ` +
+          `${totals.degreeCredits}-credit degree target.`
+        );
+
+        notes.push(
+          `Current calculated level: ${totals.currentLevel} ` +
+          `(${levelRange[totals.currentLevel]}).`
+        );
+
+        if (planner.currentCourses.length) {
+          notes.push(
+            `If all ${planner.currentCourses.length} in-progress courses ` +
+            `are passed, earned credits may rise to approximately ` +
+            `${totals.projectedCredits}. Projected level: ` +
+            `${totals.projectedLevel}.`
+          );
+        }
+
+        const plannedIds = planner.plannedIds;
+
+        const requiredRemaining = data.courses.filter(course =>
+          course.required &&
+          !isPassed(course) &&
+          !isInProgress(course) &&
+          !plannedIds.has(course.id)
+        );
+
+        if (requiredRemaining.length) {
+          notes.push(
+            "Required courses not yet completed or scheduled: " +
+            requiredRemaining.map(course => course.code).join(", ") +
+            "."
+          );
+        }
+
+        if (plannedIds.size) {
+          notes.push(
+            `${plannedIds.size} unique courses are scheduled across the planner.`
+          );
+        }
+
+        notes.push(
+          "Prerequisite checks are advisory. Confirm course availability, " +
+          "registration conditions and graduation requirements with the " +
+          "academic advisor."
+        );
+
+        return `
+      <section class="report-section">
+        <h2>Academic notes</h2>
+        <ol class="notes-list">
+          ${notes.map(note =>
+          `<li>${escapeHTML(note)}</li>`
+        ).join("")}
+        </ol>
+      </section>
+    `;
+      }
+
+      function buildGradeScale() {
+        const rows = GRADE_SCALE.map(([grade, min, max, points]) => `
+      <tr>
+        <td>${grade}</td>
+        <td>${min}–${max}%</td>
+        <td>${points.toFixed(1)}</td>
+      </tr>
+    `).join("");
+
+        return `
+      <section class="report-section">
+        <h2>Grade scale</h2>
+        <table class="data-table compact-table">
+          <thead>
+            <tr>
+              <th>Grade</th>
+              <th>Percentage</th>
+              <th>Grade points</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </section>
+    `;
+      }
+
+      function buildReport(data) {
+        const planner = getPlannerInfo(data);
+        const totals = calculateTotals(data);
+
+        const student = data.student || {};
+
+        const generatedAt = new Date().toLocaleString();
+
+        const gpaText = totals.gpa === null
+          ? "— —"
+          : totals.gpa.toFixed(2);
+
+        const categoryHTML = buildCategoryTable(data, planner);
+
+        return `
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Academic Progress Report</title>
+
+        <style>
+          @page {
+            size: A4 portrait;
+            margin: 15mm 13mm 17mm;
+          }
+
+          * {
+            box-sizing: border-box;
+          }
+
+          html,
+          body {
+            margin: 0;
+            padding: 0;
+            background: #fff !important;
+            color: #000 !important;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10pt;
+            line-height: 1.45;
+          }
+
+          body {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+
+          .report {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+          }
+
+          .report-header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+          }
+
+          .institution {
+            font-size: 10pt;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+          }
+
+          .report-header h1 {
+            font-size: 21pt;
+            margin: 5px 0;
+            font-weight: 700;
+          }
+
+          .report-subtitle {
+            font-size: 9pt;
+            margin: 0;
+          }
+
+          .generated {
+            font-size: 8pt;
+            margin-top: 8px;
+          }
+
+          h2 {
+            font-size: 14pt;
+            margin: 22px 0 9px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #000;
+            page-break-after: avoid;
+          }
+
+          h3 {
+            font-size: 11pt;
+            margin: 13px 0 5px;
+            page-break-after: avoid;
+          }
+
+          p {
+            margin: 5px 0;
+          }
+
+          .student-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px 18px;
+            border: 1px solid #777;
+            padding: 10px;
+          }
+
+          .student-item {
+            min-width: 0;
+          }
+
+          .student-item strong {
+            display: inline-block;
+            min-width: 105px;
+          }
+
+          .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            margin-top: 12px;
+          }
+
+          .summary-item {
+            border: 1px solid #777;
+            padding: 9px;
+            min-height: 58px;
+          }
+
+          .summary-label {
+            display: block;
+            font-size: 8pt;
+            margin-bottom: 4px;
+          }
+
+          .summary-value {
+            display: block;
+            font-size: 14pt;
+            font-weight: bold;
+          }
+
+          .section-description,
+          .category-summary,
+          .semester-total {
+            font-size: 8.5pt;
+            margin: 4px 0 8px;
+          }
+
+          .category-section {
+            margin-top: 14px;
+            page-break-inside: auto;
+          }
+
+          .category-summary {
+            border-bottom: 1px solid #aaa;
+            padding-bottom: 5px;
+          }
+
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin: 7px 0 13px;
+          }
+
+          thead {
+            display: table-header-group;
+          }
+
+          tfoot {
+            display: table-footer-group;
+          }
+
+          th,
+          td {
+            border: 1px solid #777;
+            padding: 5px 6px;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+          }
+
+          th {
+            font-size: 7pt;
+            font-weight: bold;
+            background: #eee !important;
+            color: #000 !important;
+          }
+
+          td {
+            font-size: 7pt;
+          }
+
+          tbody tr {
+            page-break-inside: avoid;
+          }
+
+          .number-cell {
+            text-align: center;
+            white-space: nowrap;
+          }
+
+          .data-table th:nth-child(1) {
+            width: 23%;
+          }
+
+          .data-table th:nth-child(2) {
+            width: 11%;
+          }
+
+          .data-table th:nth-child(3) {
+            width: 16%;
+          }
+
+          .data-table th:nth-child(4) {
+            width: 8%;
+          }
+
+          .data-table th:nth-child(5) {
+            width: 8%;
+          }
+
+          .data-table th:nth-child(6) {
+            width: 34%;
+          }
+
+          .semester-block {
+            margin: 10px 0 16px;
+            page-break-inside: auto;
+          }
+
+          .semester-block h3 {
+            border-bottom: 1px solid #777;
+            padding-bottom: 4px;
+          }
+
+          .empty-state {
+            border: 1px dashed #777;
+            padding: 8px;
+            font-size: 9pt;
+          }
+
+          .notes-list {
+            padding-left: 20px;
+          }
+
+          .notes-list li {
+            margin: 5px 0;
+          }
+
+          .compact-table {
+            max-width: 420px;
+          }
+
+          .compact-table th,
+          .compact-table td {
+            width: auto !important;
+          }
+
+          .report-footer {
+            border-top: 1px solid #777;
+            margin-top: 24px;
+            padding-top: 8px;
+            font-size: 8pt;
+            text-align: center;
+          }
+
+          .muted {
+            color: #333;
+          }
+
+          @media screen {
+            body {
+              padding: 18px;
+              background: #f2f2f2 !important;
+            }
+
+            .report {
+              max-width: 210mm;
+              min-height: 297mm;
+              padding: 16mm;
+              background: #fff;
+              border: 1px solid #ccc;
+            }
+
+            .screen-actions {
+              max-width: 210mm;
+              margin: 0 auto 12px;
+              text-align: right;
+            }
+
+            .screen-actions button {
+              background: #fff;
+              color: #000;
+              border: 1px solid #000;
+              padding: 9px 16px;
+              cursor: pointer;
+              font-size: 10pt;
+            }
+          }
+
+          @media print {
+            .screen-actions {
+              display: none !important;
+            }
+
+            body {
+              padding: 0;
+              background: #fff !important;
+            }
+
+            .report {
+              width: 100%;
+              max-width: none;
+              min-height: 0;
+              padding: 0;
+              border: 0;
+            }
+
+            a {
+              color: #000 !important;
+              text-decoration: none !important;
+            }
+
+            .category-section,
+            .semester-block {
+              break-inside: auto;
+            }
+
+            h2,
+            h3 {
+              break-after: avoid;
+            }
+
+            table tr {
+              break-inside: avoid;
+            }
+          }
+
+          .page-break {
+                display: block;
+                break-before: page;
+                page-break-before: always;
+            }
+        </style>
+      </head>
+
+      <body>
+        <div class="screen-actions">
+          <button type="button" onclick="window.print()">
+            Print report
+          </button>
+        </div>
+
+        <main class="report">
+
+          <header class="report-header">
+            <div class="institution">
+              MODERN COLLEGE OF BUSINESS AND SCIENCE
+            </div>
+
+            <h1>Academic Progress Report</h1>
+
+            <p class="report-subtitle">
+              Degree Audit · Course Status · Semester Planning · GPA
+            </p>
+
+            <p class="generated">
+              Report generated: ${escapeHTML(generatedAt)}
+            </p>
+          </header>
+
+          <section class="report-section">
+            <h2>Student information</h2>
+
+            <div class="student-grid">
+              <div class="student-item">
+                <strong>Student name:</strong>
+                ${escapeHTML(student.name || "Not provided")}
+              </div>
+
+              <div class="student-item">
+                <strong>Student ID:</strong>
+                ${escapeHTML(student.id || "Not provided")}
+              </div>
+
+              <div class="student-item">
+                <strong>Program:</strong>
+                ${escapeHTML(student.program || "Not provided")}
+              </div>
+
+              <div class="student-item">
+                <strong>Academic advisor:</strong>
+                ${escapeHTML(student.advisor || "Not provided")}
+              </div>
+
+              <div class="student-item">
+                <strong>Degree credits:</strong>
+                ${totals.degreeCredits}
+              </div>
+
+              <div class="student-item">
+                <strong>Academic level:</strong>
+                ${escapeHTML(totals.currentLevel)}
+              </div>
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h2>Academic summary</h2>
+
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span class="summary-label">Credits earned</span>
+                <span class="summary-value">
+                  ${totals.completedCredits} / ${totals.degreeCredits}
+                </span>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-label">Credits in progress</span>
+                <span class="summary-value">
+                  ${totals.inProgressCredits}
+                </span>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-label">Credits remaining</span>
+                <span class="summary-value">
+                  ${totals.remainingCredits}
+                </span>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-label">Degree completion</span>
+                <span class="summary-value">
+                  ${totals.completionPercentage.toFixed(1)}%
+                </span>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-label">Calculated GPA</span>
+                <span class="summary-value">
+                  ${gpaText}
+                </span>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-label">Projected credits after IP</span>
+                <span class="summary-value">
+                  ${totals.projectedCredits}
+                </span>
+              </div>
+            </div>
+
+            <p class="section-description">
+              GPA credit hours: ${totals.gpaHours} ·
+              Quality points: ${totals.qualityPoints.toFixed(2)} ·
+              Current level: ${escapeHTML(totals.currentLevel)} ·
+              Projected level after passing IP courses:
+              ${escapeHTML(totals.projectedLevel)}
+            </p>
+          </section>
+
+<div class="page-break"></div>
+          <section class="report-section">
+            <h2>Degree requirements and course audit</h2>
+
+            <p class="section-description">
+              The following information is generated from the course
+              records and category credit targets stored in the planner.
+            </p>
+            ${categoryHTML}
+          </section>
+
+<div class="page-break"></div>
+          ${buildSemesterSection(data, planner)}
+
+          <!-- ${buildHiddenCourses(data)} -->
+
+          <!-- ${buildRecommendations(data, totals, planner)} -->
+
+          <!-- ${buildGradeScale()} -->
+
+          <footer class="report-footer">
+            MCBS Academic Progress Planner · Personal planning report
+            <br>
+            Prerequisite checks are advisory. Confirm official academic
+            requirements and course availability with the college.
+          </footer>
+
+        </main>
+      </body>
+      </html>
+    `;
+      }
+
+      function openPrintReport() {
+        /*
+         * Open the new window immediately during the button click
+         * to avoid popup blockers.
+         */
+
+        const printWindow = window.open(
+          "",
+          "_blank",
+          "noopener=false,width=1100,height=850"
+        );
+
+        if (!printWindow) {
+          alert(
+            "The print report window was blocked. " +
+            "Please allow pop-ups for this site and try again."
+          );
+          return;
+        }
+
+        const savedData = readSavedData();
+        const reportData = readDashboardData(savedData);
+
+        if (!reportData.courses.length) {
+          printWindow.close();
+
+          alert(
+            "No academic course data was found. " +
+            "Please check the planner data and try again."
+          );
+
+          return;
+        }
+
+        const reportHTML = buildReport(reportData);
+
+        printWindow.document.open();
+        printWindow.document.write(reportHTML);
+        printWindow.document.close();
+
+        printWindow.onload = () => {
+          printWindow.focus();
+        };
+      }
+
+      function initializePrintButton() {
+        const button = document.getElementById(PRINT_BUTTON_ID);
+
+        if (!button) {
+          console.warn(
+            `MCBS Print: Button #${PRINT_BUTTON_ID} was not found.`
+          );
+          return;
+        }
+
+        /*
+         * Remove the old direct window.print() assignment.
+         * The previous handler prints the dashboard itself.
+         */
+
+        button.onclick = null;
+
+        button.addEventListener("click", event => {
+          event.preventDefault();
+          openPrintReport();
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener(
+          "DOMContentLoaded",
+          initializePrintButton,
+          { once: true }
+        );
+      } else {
+        initializePrintButton();
+      }
+
+    })();
+
+  </script>
+</body>
+
+</html>
